@@ -353,23 +353,30 @@ function listingBreakdownHtml(p, s, profile) {
     p.sqft ? `${p.sqft.toLocaleString("en-US")} sqft` : null, p.lot || null].filter(Boolean).join(" · ");
   const freshTxt = (typeof p.days === "number" ? `${p.days} days on Zillow` : "days on market unknown") +
     (s.cut > 0 ? ` · price cut ${usd(s.cut)} recorded` : "");
-  // Listing layer internally weights value 50 / fit 30 / freshness 20,
-  // re-spread when value is unscored; the layer is half the home score
-  // (or all of it when the area is unscored).
+  // Listing layer weights value 35 / fit 25 / freshness 15 / schools 15 /
+  // hazard 10, re-spread when a component is unscored; the layer is half
+  // the home score (or all of it when the area is unscored).
   const layerShare = s.area !== null ? 0.5 : 1;
-  const wInLayer = s.value !== null
-    ? { value: 0.5, fit: 0.3, fresh: 0.2 }
-    : { value: 0, fit: 0.6, fresh: 0.4 };
+  const wInLayer = s.layerWeights ?? { value: 0.35, fit: 0.25, fresh: 0.15, schools: 0.15, hazard: 0.1 };
+  const schoolsTxt = s.assignedSchools !== null
+    ? `assigned schools ${Math.round(s.assignedSchools)}/100` +
+      (s.areaAdjusted ? " (replaces tract proficiency in the area score too)" : "")
+    : "assigned schools unknown";
+  const hazardTxt = s.hazard !== null
+    ? `flood/fire risk ${Math.round(s.hazard)}/100`
+    : "flood/fire risk unknown";
   const rows = areaRow
-    + (s.value !== null ? `<tr><td>Value for money<span class="bd-inputs">${valueTxt}</span></td><td class="bd-num">${Math.round(s.value)}</td><td class="bd-num">${Math.round(layerShare * wInLayer.value * 100)}%</td><td class="bd-num">${(layerShare * wInLayer.value * s.value).toFixed(1)}</td></tr>` : "")
-    + `<tr><td>Fit for a ${profile.label.toLowerCase()}<span class="bd-inputs">${fitTxt}</span></td><td class="bd-num">${Math.round(s.fit)}</td><td class="bd-num">${Math.round(layerShare * wInLayer.fit * 100)}%</td><td class="bd-num">${(layerShare * wInLayer.fit * s.fit).toFixed(1)}</td></tr>`
-    + `<tr><td>Freshness<span class="bd-inputs">${freshTxt}</span></td><td class="bd-num">${Math.round(s.fresh)}</td><td class="bd-num">${Math.round(layerShare * wInLayer.fresh * 100)}%</td><td class="bd-num">${(layerShare * wInLayer.fresh * s.fresh).toFixed(1)}</td></tr>`;
+    + (s.value !== null ? `<tr><td>Value for money<span class="bd-inputs">${valueTxt}</span></td><td class="bd-num">${Math.round(s.value)}</td><td class="bd-num">${Math.round(layerShare * (wInLayer.value ?? 0) * 100)}%</td><td class="bd-num">${(layerShare * (wInLayer.value ?? 0) * s.value).toFixed(1)}</td></tr>` : "")
+    + `<tr><td>Fit for a ${profile.label.toLowerCase()}<span class="bd-inputs">${fitTxt}</span></td><td class="bd-num">${Math.round(s.fit)}</td><td class="bd-num">${Math.round(layerShare * (wInLayer.fit ?? 0) * 100)}%</td><td class="bd-num">${(layerShare * (wInLayer.fit ?? 0) * s.fit).toFixed(1)}</td></tr>`
+    + `<tr><td>Freshness<span class="bd-inputs">${freshTxt}</span></td><td class="bd-num">${Math.round(s.fresh)}</td><td class="bd-num">${Math.round(layerShare * (wInLayer.fresh ?? 0) * 100)}%</td><td class="bd-num">${(layerShare * (wInLayer.fresh ?? 0) * s.fresh).toFixed(1)}</td></tr>`
+    + (s.assignedSchools !== null ? `<tr><td>Assigned schools<span class="bd-inputs">${schoolsTxt}</span></td><td class="bd-num">${Math.round(s.assignedSchools)}</td><td class="bd-num">${Math.round(layerShare * (wInLayer.schools ?? 0) * 100)}%</td><td class="bd-num">${(layerShare * (wInLayer.schools ?? 0) * s.assignedSchools).toFixed(1)}</td></tr>` : "")
+    + (s.hazard !== null ? `<tr><td>Natural disaster risk<span class="bd-inputs">${hazardTxt}</span></td><td class="bd-num">${Math.round(s.hazard)}</td><td class="bd-num">${Math.round(layerShare * (wInLayer.hazard ?? 0) * 100)}%</td><td class="bd-num">${(layerShare * (wInLayer.hazard ?? 0) * s.hazard).toFixed(1)}</td></tr>` : "");
   const notes = [
     s.area === null
       ? `<p class="bd-note">No area score: this home's tract could not be scored under the ${profile.label} profile (its address could not be tract-matched, or a required dimension is unmeasured there), so the home score is the listing layer alone.</p>` : "",
     s.value === null
       ? `<p class="bd-note">Value for money is not scored for land (no typical-value comparison); fit and freshness re-spread inside the listing layer.</p>` : "",
-    `<p class="bd-note">Home score = ${s.area !== null ? "50% area + 50% listing layer" : "listing layer only"}. The listing layer weights value 50%, fit 30%, freshness 20%. Interior condition, HOA and taxes are not scored - the data does not carry them.</p>`,
+    `<p class="bd-note">Home score = ${s.area !== null ? "50% area + 50% listing layer" : "listing layer only"}. The listing layer weights value 35%, fit 25%, freshness 15%, assigned schools 15%, natural disaster risk 10% (re-spread when a component is unmeasured). A low school rating or a high flood/fire factor lowers the score; nothing is gated out of the ranking. Interior condition, HOA and taxes are not scored - the data does not carry them.</p>`,
   ].join("");
   return `<details class="pick-breakdown"><summary>Home score breakdown</summary>` +
     `<table class="bd-table"><thead><tr><th>Component</th><th>Score</th>` +
