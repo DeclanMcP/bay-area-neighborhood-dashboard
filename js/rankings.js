@@ -421,7 +421,7 @@ function renderPicks(scorer, profile, profileKey, featureByTract, type = "all") 
       const tract = PICK_TRACTS[zpidOf(p)] ?? null;
       const feature = tract ? featureByTract.get(tract) ?? null : null;
       const entry = feature ? scorer.scoreTract(feature) : null;
-      const s = scoreListing(p, entry, feature?.properties ?? null, profileKey);
+      const s = scoreListing(p, entry, feature?.properties ?? null, profileKey, profile.weights.schools ?? null);
       s.areaInBand = tract ? rankedTracts.has(tract) : false;
       return { p, s };
     }).sort((a, b) => b.s.home - a.s.home);

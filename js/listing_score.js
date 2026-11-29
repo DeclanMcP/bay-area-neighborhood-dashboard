@@ -112,11 +112,50 @@ function freshScore(pick) {
   return Math.min(100, base);
 }
 
+// Listing-level dealbreakers, from Declan's own decisions (2026-11-26):
+// a house whose assigned elementary is below 4/10, or whose First
+// Street Flood/Fire Factor is 7+, is not a candidate for the top 5.
+// These are gates in the score itself, not a manual flag: the score
+// does not rank a house the buyer has ruled out. Missing data never
+// triggers a gate (nothing is assumed).
+export function listingGates(pick) {
+  const reasons = [];
+  const elem = pick.schools?.elem;
+  if (typeof elem === "number" && elem < 4) reasons.push(`assigned elementary ${elem}/10`);
+  if (typeof pick.flood === "number" && pick.flood >= 7) reasons.push(`Flood Factor ${pick.flood}/10`);
+  if (typeof pick.fire === "number" && pick.fire >= 7) reasons.push(`Fire Factor ${pick.fire}/10`);
+  return reasons;
+}
+
+// Assigned-school composite (GreatSchools 1-10), elementary weighted
+// most for a young family. Re-spreads over the ratings that are known;
+// returns null when no assigned rating is on file.
+export function assignedSchoolScore(pick) {
+  const s = pick.schools;
+  if (!s) return null;
+  const parts = [
+    { w: 0.5, v: s.elem },
+    { w: 0.3, v: s.middle },
+    { w: 0.2, v: s.high },
+  ].filter((p) => typeof p.v === "number");
+  if (!parts.length) return null;
+  const wsum = parts.reduce((a, p) => a + p.w, 0);
+  return (parts.reduce((a, p) => a + p.w * p.v, 0) / wsum) * 10; // 0-100
+}
+
 // Score one listing. tractEntry: the ranked entry for the listing's own
 // tract under the active profile, or null. tractProps: the tract's
 // GeoJSON properties (for the ZHVI typical value), or null.
-export function scoreListing(pick, tractEntry, tractProps, profileKey = "young_family") {
-  const area = tractEntry ? tractEntry.score : null;
+// schoolsWeight: the active profile's weight for the schools dimension
+// (27 for young_family). When a pick carries assigned-school ratings,
+// the tract's schools dimension is swapped for the listing's own
+// assigned schools, so a house is judged by the schools its kids
+// would actually attend, not the tract average (the 2026-11-26 2nd Ave
+// correction: tract proficiency overstated 2nd Ave and understated
+// Blanchard). The tract score is a weighted sum, so the swap is exact:
+// remove w*schools, add w*assigned, same denominator.
+export function scoreListing(pick, tractEntry, tractProps, profileKey = "young_family", schoolsWeight = null) {
+  const gates = listingGates(pick);
   const value = valueScore(pick, tractProps);
   const fit = fitScore(pick, profileKey);
   const fresh = freshScore(pick);
@@ -127,9 +166,24 @@ export function scoreListing(pick, tractEntry, tractProps, profileKey = "young_f
   ].filter((c) => c.v !== null && Number.isFinite(c.v));
   const wsum = comps.reduce((s, c) => s + c.w, 0);
   const layer = comps.reduce((s, c) => s + c.w * c.v, 0) / wsum;
+  let area = tractEntry ? tractEntry.score : null;
+  let areaAdjusted = false;
+  const assigned = assignedSchoolScore(pick);
+  if (area !== null && assigned !== null && typeof schoolsWeight === "number" && schoolsWeight > 0
+      && typeof tractEntry.comps?.schools === "number" && typeof tractEntry.scoredWeight === "number"
+      && tractEntry.scoredWeight > 0) {
+    const w = schoolsWeight;
+    const sw = tractEntry.scoredWeight;
+    area = (area * sw - w * tractEntry.comps.schools + w * assigned) / sw;
+    area = Math.max(0, Math.min(100, area));
+    areaAdjusted = true;
+  }
   const home = area !== null ? 0.5 * area + 0.5 * layer : layer;
   return {
     home, area, layer,
+    gated: gates.length ? gates : null,
+    areaAdjusted,
+    assignedSchools: assigned,
     value: comps.find((c) => c.id === "value")?.v ?? null,
     fit, fresh,
     priceRatio: tractProps && typeof tractProps.home_value === "number" && tractProps.home_value > 0
