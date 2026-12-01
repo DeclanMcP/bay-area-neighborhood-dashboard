@@ -304,6 +304,28 @@
 // (71.2), 32993 Lake Bluestone St (70.7), 33181 Lake Lanier Pl (67.3),
 // 3864 Jamestown Rd (66.7) and 33866 Gannet Ter (65.7), Fremont; 528
 // Alden St (62.8), Redwood City.
+// San Bruno, Redwood City, San Jose and Fremont picks were refreshed
+// the same way on 2026-12-01 (morning PT). 4744 Granado Ave, Fremont
+// went pending and was dropped. 38053 Canyon Heights Dr, Fremont is up
+// $49,000 to $999,000. 3864 Jamestown Rd, Fremont cut $39,000 to
+// $1,149,000 today. New to the file: 3361 San Onofre Ct, San Jose
+// (2 days); 1338 Sunnycrest Cir, 4920 Rice Dr and 1376 Suffolk Dr, San
+// Jose; 37275 Dondero Way, 33866 Gannet Ter, 4928 Cody Ct and 38053
+// Canyon Heights Dr, Fremont. 294 Grau Dr, Fremont is still coming
+// soon; 3415 La Selva St, San Mateo is still a foreclosure; 3216
+// Bluebird Dr, San Jose stays out (teaser listing: sold Nov 2025 for
+// $2,015,000). The Redwood City undisclosed fixer ($998,950) still has
+// no disclosed address and was not added; the San Jose undisclosed
+// house ($978,888, 95126) was not added either. San Mateo was not
+// refreshed today; its days were advanced by one. Picks keep at most
+// 5 houses per place by Home score; San Jose has 105 houses under the
+// cap in total, Redwood City 6, Fremont 18, San Bruno 3, so the file
+// holds only the top 5 by Home score.
+// Dropped from the file (still for sale, below the top 5): 1771 Ocala
+// Ave (67.2), 1338 Sunnycrest Cir (61.2), 3361 San Onofre Ct (59.4)
+// and 4920 Rice Dr (55.3), San Jose; 37062 Dutra Way (72.8), 38053
+// Canyon Heights Dr (71.1), 33866 Gannet Ter (70.8) and 3864 Jamestown
+// Rd (68.3), Fremont.
 
 // Prices and availability
 // change; every address links to the live listing so it can be re-checked
@@ -321,45 +343,45 @@ export const ZILLOW_PICKS = {
     { address: "1549 Arkell Rd", price: 429000, beds: null, baths: null, sqft: null, lot: "8,276 sqft", type: "Land", days: 18, note: "Rare flat lot, newly created parcel.", url: "https://www.zillow.com/homedetails/1549-Arkell-Rd-Walnut-Creek-CA-94598/466142072_zpid/" },
   ],
   "San Bruno": [
-    { address: "698 Masson Ave", price: 1098000, beds: 3, baths: 2, sqft: 1530, lot: "2,499 sqft lot", type: "House", days: 54, note: "Price cut $90,000 on Nov 13.", url: "https://www.zillow.com/homedetails/698-Masson-Ave-San-Bruno-CA-94066/15496631_zpid/" },
-    { address: "110 Anza Way", price: 1188000, beds: 2, baths: 1, sqft: 840, lot: "5,000 sqft lot", type: "House", days: 9, note: "Listed Nov 21; trustee sale noted on listing.", url: "https://www.zillow.com/homedetails/110-Anza-Way-San-Bruno-CA-94066/15498805_zpid/" },
-    { address: "133 San Diego Ave", price: 1200000, beds: 3, baths: 2, sqft: 1140, lot: "5,187 sqft lot", type: "House", days: 10, note: "Listed Nov 19.", url: "https://www.zillow.com/homedetails/133-San-Diego-Ave-San-Bruno-CA-94066/15500964_zpid/" },
+    { address: "698 Masson Ave", price: 1098000, beds: 3, baths: 2, sqft: 1530, lot: "2,499 sqft lot", type: "House", days: 55, note: "Price cut $90,000 on Nov 13.", url: "https://www.zillow.com/homedetails/698-Masson-Ave-San-Bruno-CA-94066/15496631_zpid/" },
+    { address: "110 Anza Way", price: 1188000, beds: 2, baths: 1, sqft: 840, lot: "5,000 sqft lot", type: "House", days: 10, note: "Listed Nov 21; trustee sale noted on listing.", url: "https://www.zillow.com/homedetails/110-Anza-Way-San-Bruno-CA-94066/15498805_zpid/" },
+    { address: "133 San Diego Ave", price: 1200000, beds: 3, baths: 2, sqft: 1140, lot: "5,187 sqft lot", type: "House", days: 11, note: "Listed Nov 19.", url: "https://www.zillow.com/homedetails/133-San-Diego-Ave-San-Bruno-CA-94066/15500964_zpid/" },
   ],
   "Milpitas": [
     { address: "1418 Lavender Loop", price: 998000, beds: 3, baths: 3, sqft: 1631, lot: "1,294 sqft lot", type: "Townhouse", days: 30, note: "", url: "https://www.zillow.com/homedetails/1418-Lavender-Loop-Milpitas-CA-95035/300480687_zpid/" },
     { address: "180 Marylinn Dr", price: 995000, beds: 4, baths: 2, sqft: 1505, lot: "", type: "Condo", days: 4, note: "", url: "https://www.zillow.com/homedetails/180-Marylinn-Dr-Milpitas-CA-95035/19472199_zpid/" },
   ],
   "San Jose": [
-    { address: "3762 Brigadoon Way", price: 1000000, beds: 3, baths: 2, sqft: 1152, lot: "6,600 sqft lot", type: "House", days: 9, note: "Listed Nov 21.", schools: { elem: 5, middle: 8, high: 9 }, url: "https://www.zillow.com/homedetails/3762-Brigadoon-Way-San-Jose-CA-95121/19806616_zpid/" },
-    { address: "1139 Bendmill Way", price: 999000, beds: 4, baths: 2, sqft: 1542, lot: "6,420 sqft lot", type: "House", days: 23, note: "Listed Nov 6.", url: "https://www.zillow.com/homedetails/1139-Bendmill-Way-San-Jose-CA-95121/19741369_zpid/" },
-    { address: "4078 San Ramon Way", price: 975000, beds: 4, baths: 2, sqft: 1308, lot: "5,000 sqft lot", type: "House", days: 17, note: "Listed Nov 13.", url: "https://www.zillow.com/homedetails/4078-San-Ramon-Way-San-Jose-CA-95111/19732938_zpid/" },
-    { address: "1771 Ocala Ave", price: 950000, beds: 3, baths: 2, sqft: 1410, lot: "5,562 sqft lot", type: "House", days: 11, note: "Listed Nov 19; court-confirmation condition.", url: "https://www.zillow.com/homedetails/1771-Ocala-Ave-San-Jose-CA-95122/19726069_zpid/" },
-    { address: "57 N 34th St", price: 899000, beds: 3, baths: 1, sqft: 1022, lot: "5,375 sqft lot", type: "House", days: 31, note: "Listed Oct 29; relisted Nov 28; fixer.", url: "https://www.zillow.com/homedetails/57-N-34th-St-San-Jose-CA-95116/19718199_zpid/" },
+    { address: "3762 Brigadoon Way", price: 1000000, beds: 3, baths: 2, sqft: 1152, lot: "6,600 sqft lot", type: "House", days: 10, note: "Listed Nov 21.", schools: { elem: 5, middle: 8, high: 9 }, url: "https://www.zillow.com/homedetails/3762-Brigadoon-Way-San-Jose-CA-95121/19806616_zpid/" },
+    { address: "1139 Bendmill Way", price: 999000, beds: 4, baths: 2, sqft: 1542, lot: "6,420 sqft lot", type: "House", days: 24, note: "Listed Nov 6.", url: "https://www.zillow.com/homedetails/1139-Bendmill-Way-San-Jose-CA-95121/19741369_zpid/" },
+    { address: "4078 San Ramon Way", price: 975000, beds: 4, baths: 2, sqft: 1308, lot: "5,000 sqft lot", type: "House", days: 18, note: "Listed Nov 13.", url: "https://www.zillow.com/homedetails/4078-San-Ramon-Way-San-Jose-CA-95111/19732938_zpid/" },
+    { address: "57 N 34th St", price: 899000, beds: 3, baths: 1, sqft: 1022, lot: "5,375 sqft lot", type: "House", days: 32, note: "Listed Oct 29; relisted Nov 28; fixer.", url: "https://www.zillow.com/homedetails/57-N-34th-St-San-Jose-CA-95116/19718199_zpid/" },
+    { address: "1376 Suffolk Dr", price: 918000, beds: 3, baths: 2, sqft: 960, lot: "5,035 sqft lot", type: "House", days: 4, note: "Listed Nov 26; fully remodeled with permits.", url: "https://www.zillow.com/homedetails/1376-Suffolk-Dr-San-Jose-CA-95127/19728229_zpid/" },
     { address: "819 Boulder Dr", price: 288000, beds: null, baths: null, sqft: null, lot: "0.47 acres", type: "Land", days: 3, note: "Level residential lot, zoned R1B1, public sewer.", url: "https://www.zillow.com/homedetails/819-Boulder-Dr-San-Jose-CA-95132/153466762_zpid/" },
     { address: "915 E Julian St", price: 550000, beds: null, baths: null, sqft: null, lot: "4,356 sqft", type: "Land", days: 45, note: "Downtown infill lot; price cut $50,000 on Oct 8. Photos show a small existing florist building on the lot.", url: "https://www.zillow.com/homedetails/915-E-Julian-St-San-Jose-CA-95112/448917472_zpid/" },
   ],
   "Fremont": [
-    { address: "36846 Niles Blvd", price: 1050000, beds: 3, baths: 2, sqft: 1700, lot: "5,350 sqft lot", type: "House", days: 40, note: "Fixer-upper opportunity; pending twice, relisted Nov 7.", schools: { elem: 9, middle: 8, high: 9 }, flood: 1, fire: 4, url: "https://www.zillow.com/homedetails/36846-Niles-Blvd-Fremont-CA-94536/25016491_zpid/" },
-    { address: "40468 Blanchard St", price: 1050000, beds: 4, baths: 2, sqft: 1298, lot: "5,300 sqft lot", type: "House", days: 17, note: "Listed Nov 13.", schools: { elem: 7, middle: 8, high: 7 }, flood: 1, fire: 1, url: "https://www.zillow.com/homedetails/40468-Blanchard-St-Fremont-CA-94538/25038032_zpid/" },
-    { address: "4411 Millard Ave", price: 975000, beds: 3, baths: 1, sqft: 950, lot: "5,166 sqft lot", type: "House", days: 18, note: "Listed Nov 13.", schools: { elem: 7, middle: 8, high: 7 }, url: "https://www.zillow.com/homedetails/4411-Millard-Ave-Fremont-CA-94538/25036751_zpid/" },
-    { address: "4744 Granado Ave", price: 999000, beds: 3, baths: 2, sqft: 1168, lot: "5,662 sqft lot", type: "House", days: 11, note: "Listed Nov 19.", schools: { elem: 4, middle: 8, high: 9 }, flood: 1, fire: 1, url: "https://www.zillow.com/homedetails/4744-Granado-Ave-Fremont-CA-94536/25005211_zpid/" },
-    { address: "37062 Dutra Way", price: 825000, beds: 3, baths: 1, sqft: 1050, lot: "5,429 sqft lot", type: "House", days: 34, note: "Price cut $25,000 on Nov 24.", url: "https://www.zillow.com/homedetails/37062-Dutra-Way-Fremont-CA-94536/25006001_zpid/" },
-    { address: "Undisclosed address, 94538", price: 199999, beds: null, baths: null, sqft: null, lot: "3,000 sqft", type: "Land", days: 59, note: "Undeveloped raw land, surveyed.", url: "https://www.zillow.com/homedetails/Fremont-CA-94538/444776316_zpid/" },
+    { address: "36846 Niles Blvd", price: 1050000, beds: 3, baths: 2, sqft: 1700, lot: "5,350 sqft lot", type: "House", days: 41, note: "Fixer-upper opportunity; pending twice, relisted Nov 7.", schools: { elem: 9, middle: 8, high: 9 }, flood: 1, fire: 4, url: "https://www.zillow.com/homedetails/36846-Niles-Blvd-Fremont-CA-94536/25016491_zpid/" },
+    { address: "40468 Blanchard St", price: 1050000, beds: 4, baths: 2, sqft: 1298, lot: "5,300 sqft lot", type: "House", days: 18, note: "Listed Nov 13.", schools: { elem: 7, middle: 8, high: 7 }, flood: 1, fire: 1, url: "https://www.zillow.com/homedetails/40468-Blanchard-St-Fremont-CA-94538/25038032_zpid/" },
+    { address: "4411 Millard Ave", price: 975000, beds: 3, baths: 1, sqft: 950, lot: "5,166 sqft lot", type: "House", days: 19, note: "Listed Nov 13.", schools: { elem: 7, middle: 8, high: 7 }, url: "https://www.zillow.com/homedetails/4411-Millard-Ave-Fremont-CA-94538/25036751_zpid/" },
+    { address: "37275 Dondero Way", price: 999888, beds: 3, baths: 2, sqft: 1143, lot: "5,429 sqft lot", type: "House", days: 53, note: "Listed Oct 9.", schools: { high: 9 }, url: "https://www.zillow.com/homedetails/37275-Dondero-Way-Fremont-CA-94536/25006016_zpid/" },
+    { address: "4928 Cody Ct", price: 1200000, beds: 3, baths: 2, sqft: 1078, lot: "6,000 sqft lot", type: "House", days: 5, note: "Listed Nov 25; deep dive Dec 1.", schools: { elem: 7, middle: 8, high: 7 }, url: "https://www.zillow.com/homedetails/4928-Cody-Ct-Fremont-CA-94538/25043993_zpid/" },
+    { address: "Undisclosed address, 94538", price: 199999, beds: null, baths: null, sqft: null, lot: "3,000 sqft", type: "Land", days: 60, note: "Undeveloped raw land, surveyed.", url: "https://www.zillow.com/homedetails/Fremont-CA-94538/444776316_zpid/" },
   ],
   "San Mateo": [
-    { address: "221 N Delaware St", price: 1198000, beds: 3, baths: 2, sqft: 1070, lot: "6,038 sqft lot", type: "House", days: 45, note: "Extra-deep lot with two units; built 1907.", schools: { elem: 7, middle: 8, high: 9 }, flood: 6, url: "https://www.zillow.com/homedetails/221-N-Delaware-St-San-Mateo-CA-94401/15522187_zpid/" },
-    { address: "3419 La Selva St", price: 998000, beds: 2, baths: 2, sqft: 1190, lot: "1,612 sqft lot", type: "House", days: 65, note: "Listing page shows a $555/mo HOA; attached unit, confirmed single-family on Zillow.", url: "https://www.zillow.com/homedetails/3419-La-Selva-St-San-Mateo-CA-94403/15541037_zpid/" },
-    { address: "927 Shoreline Dr", price: 1099000, beds: 3, baths: 2, sqft: 1570, lot: "", type: "Condo", days: 45, note: "Price cut $48,000 on Nov 4; cut $51,000 on Nov 19.", url: "https://www.zillow.com/homedetails/927-Shoreline-Dr-San-Mateo-CA-94404/15630107_zpid/" },
-    { address: "1749 Shoreview Ave", price: 1189000, beds: 3, baths: 1, sqft: 1400, lot: "6,250 sqft lot", type: "House", days: 10, note: "Listed Nov 20; was coming soon.", url: "https://www.zillow.com/homedetails/1749-Shoreview-Ave-San-Mateo-CA-94401/15524663_zpid/" },
-    { address: "1614 2nd Ave", price: 999000, beds: 3, baths: 2, sqft: 1180, lot: "4,842 sqft lot", type: "House", days: 9, note: "Listed Nov 20.", schools: { elem: 2, middle: 6 }, flood: 9, url: "https://www.zillow.com/homedetails/1614-2nd-Ave-San-Mateo-CA-94401/15524497_zpid/" },
-    { address: "0 Parrott Dr", price: 699000, beds: null, baths: null, sqft: null, lot: "0.92 acres", type: "Land", days: 284, note: "Residential lot, zoned R1-A. The only San Mateo lot under the cap.", url: "https://www.zillow.com/homedetails/0-Parrott-Dr-San-Mateo-CA-94402/460029256_zpid/" },
+    { address: "221 N Delaware St", price: 1198000, beds: 3, baths: 2, sqft: 1070, lot: "6,038 sqft lot", type: "House", days: 46, note: "Extra-deep lot with two units; built 1907.", schools: { elem: 7, middle: 8, high: 9 }, flood: 6, url: "https://www.zillow.com/homedetails/221-N-Delaware-St-San-Mateo-CA-94401/15522187_zpid/" },
+    { address: "3419 La Selva St", price: 998000, beds: 2, baths: 2, sqft: 1190, lot: "1,612 sqft lot", type: "House", days: 66, note: "Listing page shows a $555/mo HOA; attached unit, confirmed single-family on Zillow.", url: "https://www.zillow.com/homedetails/3419-La-Selva-St-San-Mateo-CA-94403/15541037_zpid/" },
+    { address: "927 Shoreline Dr", price: 1099000, beds: 3, baths: 2, sqft: 1570, lot: "", type: "Condo", days: 46, note: "Price cut $48,000 on Nov 4; cut $51,000 on Nov 19.", url: "https://www.zillow.com/homedetails/927-Shoreline-Dr-San-Mateo-CA-94404/15630107_zpid/" },
+    { address: "1749 Shoreview Ave", price: 1189000, beds: 3, baths: 1, sqft: 1400, lot: "6,250 sqft lot", type: "House", days: 11, note: "Listed Nov 20; was coming soon.", url: "https://www.zillow.com/homedetails/1749-Shoreview-Ave-San-Mateo-CA-94401/15524663_zpid/" },
+    { address: "1614 2nd Ave", price: 999000, beds: 3, baths: 2, sqft: 1180, lot: "4,842 sqft lot", type: "House", days: 10, note: "Listed Nov 20.", schools: { elem: 2, middle: 6 }, flood: 9, url: "https://www.zillow.com/homedetails/1614-2nd-Ave-San-Mateo-CA-94401/15524497_zpid/" },
+    { address: "0 Parrott Dr", price: 699000, beds: null, baths: null, sqft: null, lot: "0.92 acres", type: "Land", days: 285, note: "Residential lot, zoned R1-A. The only San Mateo lot under the cap.", url: "https://www.zillow.com/homedetails/0-Parrott-Dr-San-Mateo-CA-94402/460029256_zpid/" },
   ],
   "Redwood City": [
-    { address: "827 Chestnut St", price: 989000, beds: 2, baths: 1, sqft: 1160, lot: "5,020 sqft lot", type: "House", days: 37, note: "", url: "https://www.zillow.com/homedetails/827-Chestnut-St-Redwood-City-CA-94063/15566021_zpid/" },
-    { address: "424 5th Ave", price: 875000, beds: 2, baths: 1, sqft: 1000, lot: "2,999 sqft lot", type: "House", days: 87, note: "Price cut $25,000 on Nov 14.", url: "https://www.zillow.com/homedetails/424-5th-Ave-Redwood-City-CA-94063/15578984_zpid/" },
-    { address: "3091 Glendale Ave", price: 998000, beds: 2, baths: 1, sqft: 700, lot: "5,999 sqft lot", type: "House", days: 37, note: "Price cut $301,000 on Nov 16, from about $1,299,000.", url: "https://www.zillow.com/homedetails/3091-Glendale-Ave-Redwood-City-CA-94063/15579995_zpid/" },
-    { address: "108 Bonita Ave", price: 1188000, beds: 2, baths: 1, sqft: 990, lot: "5,480 sqft lot", type: "House", days: 52, note: "Price cut $112,000 on Nov 18.", url: "https://www.zillow.com/homedetails/108-Bonita-Ave-Redwood-City-CA-94061/15576633_zpid/" },
-    { address: "614 Warrington Ave", price: 849000, beds: 2, baths: 2, sqft: 760, lot: "2,500 sqft lot", type: "House", days: 66, note: "Listed Sep 24 at $889,000; cut $40,000 on Oct 19.", url: "https://www.zillow.com/homedetails/614-Warrington-Ave-Redwood-City-CA-94063/15567265_zpid/" },
+    { address: "827 Chestnut St", price: 989000, beds: 2, baths: 1, sqft: 1160, lot: "5,020 sqft lot", type: "House", days: 38, note: "", url: "https://www.zillow.com/homedetails/827-Chestnut-St-Redwood-City-CA-94063/15566021_zpid/" },
+    { address: "424 5th Ave", price: 875000, beds: 2, baths: 1, sqft: 1000, lot: "2,999 sqft lot", type: "House", days: 88, note: "Price cut $25,000 on Nov 14.", url: "https://www.zillow.com/homedetails/424-5th-Ave-Redwood-City-CA-94063/15578984_zpid/" },
+    { address: "3091 Glendale Ave", price: 998000, beds: 2, baths: 1, sqft: 700, lot: "5,999 sqft lot", type: "House", days: 38, note: "Price cut $301,000 on Nov 16, from about $1,299,000.", url: "https://www.zillow.com/homedetails/3091-Glendale-Ave-Redwood-City-CA-94063/15579995_zpid/" },
+    { address: "108 Bonita Ave", price: 1188000, beds: 2, baths: 1, sqft: 990, lot: "5,480 sqft lot", type: "House", days: 53, note: "Price cut $112,000 on Nov 18.", url: "https://www.zillow.com/homedetails/108-Bonita-Ave-Redwood-City-CA-94061/15576633_zpid/" },
+    { address: "614 Warrington Ave", price: 849000, beds: 2, baths: 2, sqft: 760, lot: "2,500 sqft lot", type: "House", days: 67, note: "Listed Sep 24 at $889,000; cut $40,000 on Oct 19.", url: "https://www.zillow.com/homedetails/614-Warrington-Ave-Redwood-City-CA-94063/15567265_zpid/" },
     { address: "2 Laurel Way", price: 520000, beds: null, baths: null, sqft: null, lot: "8,633 sqft", type: "Land", days: 17, note: "Emerald Lake Hills lot, marketed as build-your-dream-home.", url: "https://www.zillow.com/homedetails/2-Laurel-Way-Redwood-City-CA-94062/466189081_zpid/" },
     { address: "Undisclosed address (Lot 80), 94062", price: 545000, beds: null, baths: null, sqft: null, lot: "9,100 sqft", type: "Land", days: 17, note: "Quiet cul-de-sac lot; price cut $304,000 on Nov 7.", url: "https://www.zillow.com/homedetails/Redwood-City-CA-94062/466189082_zpid/" },
   ],
