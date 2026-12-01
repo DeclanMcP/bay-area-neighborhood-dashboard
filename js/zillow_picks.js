@@ -306,9 +306,8 @@
 // Alden St (62.8), Redwood City.
 // San Bruno, Redwood City, San Jose and Fremont picks were refreshed
 // the same way on 2026-12-01 (morning PT). 4744 Granado Ave, Fremont
-// went pending and was dropped. 38053 Canyon Heights Dr, Fremont is up
-// $49,000 to $999,000. 3864 Jamestown Rd, Fremont cut $39,000 to
-// $1,149,000 today. New to the file: 3361 San Onofre Ct, San Jose
+// went pending and was dropped. 3864 Jamestown Rd, Fremont cut $10,000
+// to $1,188,000. New to the file: 3361 San Onofre Ct, San Jose
 // (2 days); 1338 Sunnycrest Cir, 4920 Rice Dr and 1376 Suffolk Dr, San
 // Jose; 37275 Dondero Way, 33866 Gannet Ter, 4928 Cody Ct and 38053
 // Canyon Heights Dr, Fremont. 294 Grau Dr, Fremont is still coming
