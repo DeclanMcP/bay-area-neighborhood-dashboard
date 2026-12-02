@@ -1,5 +1,5 @@
 // Census tract for each Zillow pick, keyed by ZPID, from the Census
-// Geocoder (scripts/geocode_picks.mjs, 2026-12-01).
+// Geocoder (scripts/geocode_picks.mjs, 2026-12-02).
 // The listing scorer uses this to give each home its own tract's score.
 export const PICK_TRACTS = {
   "15496631": "06081604104",
@@ -30,6 +30,7 @@ export const PICK_TRACTS = {
   "18503296": "06013359203",
   "18503524": "06013356002",
   "19472199": "06085504507",
+  "19569929": "06085501401",
   "19718199": "06085503601",
   "19728229": "06085503510",
   "19732938": "06085503218",
@@ -45,9 +46,6 @@ export const PICK_TRACTS = {
   "24924214": "06001444200",
   "24924479": "06001444200",
   "24963451": "06001431200",
-  "25006016": "06001441701",
-  "25016491": "06001441200",
-  "25036751": "06001442400",
   "25038032": "06001442400",
   "25043993": "06001442501",
   "25063737": "06001450400",
