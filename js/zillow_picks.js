@@ -361,10 +361,7 @@ export const ZILLOW_PICKS = {
     { address: "915 E Julian St", price: 550000, beds: null, baths: null, sqft: null, lot: "4,356 sqft", type: "Land", days: 45, note: "Downtown infill lot; price cut $50,000 on Oct 8. Photos show a small existing florist building on the lot.", url: "https://www.zillow.com/homedetails/915-E-Julian-St-San-Jose-CA-95112/448917472_zpid/" },
   ],
   "Fremont": [
-    { address: "36846 Niles Blvd", price: 1050000, beds: 3, baths: 2, sqft: 1700, lot: "5,350 sqft lot", type: "House", days: 41, note: "Fixer-upper opportunity; pending twice, relisted Nov 7. Declan Dec 1: concrete slab next to the railroad track, ruled out, do not recommend.", schools: { elem: 9, middle: 8, high: 9 }, flood: 1, fire: 4, url: "https://www.zillow.com/homedetails/36846-Niles-Blvd-Fremont-CA-94536/25016491_zpid/" },
     { address: "40468 Blanchard St", price: 1050000, beds: 4, baths: 2, sqft: 1298, lot: "5,300 sqft lot", type: "House", days: 18, note: "Listed Nov 13.", schools: { elem: 7, middle: 8, high: 7 }, flood: 1, fire: 1, url: "https://www.zillow.com/homedetails/40468-Blanchard-St-Fremont-CA-94538/25038032_zpid/" },
-    { address: "4411 Millard Ave", price: 975000, beds: 3, baths: 1, sqft: 950, lot: "5,166 sqft lot", type: "House", days: 19, note: "Listed Nov 13.", schools: { elem: 7, middle: 8, high: 7 }, url: "https://www.zillow.com/homedetails/4411-Millard-Ave-Fremont-CA-94538/25036751_zpid/" },
-    { address: "37275 Dondero Way", price: 999888, beds: 3, baths: 2, sqft: 1143, lot: "5,429 sqft lot", type: "House", days: 53, note: "Listed Oct 9. Declan Dec 1: in a dangerous part of the neighborhood (Centerville is a higher-crime Fremont area), downgraded.", schools: { high: 9 }, url: "https://www.zillow.com/homedetails/37275-Dondero-Way-Fremont-CA-94536/25006016_zpid/" },
     { address: "4928 Cody Ct", price: 1200000, beds: 3, baths: 2, sqft: 1078, lot: "6,000 sqft lot", type: "House", days: 5, note: "Listed Nov 25; deep dive Dec 1.", schools: { elem: 7, middle: 8, high: 7 }, url: "https://www.zillow.com/homedetails/4928-Cody-Ct-Fremont-CA-94538/25043993_zpid/" },
     { address: "Undisclosed address, 94538", price: 199999, beds: null, baths: null, sqft: null, lot: "3,000 sqft", type: "Land", days: 60, note: "Undeveloped raw land, surveyed.", url: "https://www.zillow.com/homedetails/Fremont-CA-94538/444776316_zpid/" },
   ],
@@ -434,6 +431,17 @@ export const ZILLOW_PICKS = {
     { address: "35564 Biscay Pl", price: 1199000, beds: 4, baths: 2, sqft: 1450, lot: "7,392 sqft lot", type: "House", days: 28, note: "Listed Nov 16.", url: "https://www.zillow.com/homedetails/35564-Biscay-Pl-Newark-CA-94560/24924214_zpid/" },
   ],
 };
+
+// Houses Declan ruled out on a visit or on the record. They are still
+// for sale, but they must NOT be re-added to ZILLOW_PICKS and must NOT
+// appear in the daily digest top 5. The daily refresh must check this
+// list before adding any candidate. Jamestown is listed here even
+// though it was never in ZILLOW_PICKS, so the refresh does not add it.
+export const RULED_OUT_PICKS = [
+  { address: "36846 Niles Blvd", place: "Fremont", price: 1050000, reason: "Declan Dec 1: concrete slab next to the railroad track; rules it out for garden/DIY and adds rail noise. Do not recommend.", url: "https://www.zillow.com/homedetails/36846-Niles-Blvd-Fremont-CA-94536/25016491_zpid/" },
+  { address: "37275 Dondero Way", place: "Fremont", price: 999888, reason: "Declan Dec 1: in a dangerous part of the neighborhood. Centerville is one of the five higher-crime Fremont neighborhoods (violent index 38 vs 29 citywide).", url: "https://www.zillow.com/homedetails/37275-Dondero-Way-Fremont-CA-94536/25006016_zpid/" },
+  { address: "3864 Jamestown Rd", place: "Fremont", price: 1149000, reason: "FEMA Zone AE flood (only shortlist house in an SFHA, mandatory flood insurance) and Irvington is one of the five higher-crime Fremont neighborhoods (violent index 42 vs 29 citywide; property crime B-, car break-ins). Declan Dec 1 confirmed it is a higher-crime area for Fremont.", url: "https://www.zillow.com/homedetails/3864-Jamestown-Rd-Fremont-CA-94538/25041104_zpid/" },
+];
 
 // Dashboard place names that are neighbourhoods of a Zillow search city.
 export const PLACE_ALIASES = { "Contra Costa Centre": "Walnut Creek" };
