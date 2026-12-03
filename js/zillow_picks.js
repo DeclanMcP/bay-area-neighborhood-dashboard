@@ -347,16 +347,18 @@
 
 // Scope narrowed Dec 2 (Declan, Rent vs Buy chat): only 38053 Canyon
 // Heights Dr and 40302 Condon St, Fremont, remain in consideration.
-// Moved to RULED_OUT_PICKS Dec 3: 40468 Blanchard St, 4928 Cody Ct,
-// 3876 Almond Ave, 38033 Vallejo St, 37902 Vallejo St, 3762 Brigadoon
-// Way, 698 Masson Ave and 4411 Millard Ave (pending Dec 1). Canyon and
-// Condon re-added to the file and verified live Dec 3 (Canyon $999,000,
-// 51 days; Condon $1,035,000, 42 days; no price change on either).
-// Fremont refreshed live Dec 3: one new single-family listing under the
-// cap, 42548 Gage Ct, listed Dec 2 ($1,198,000), added. Also checked on
-// homedetails and left out (listed earlier): 294 Grau Dr, 32993 Lake
-// Bluestone St, 33181 Lake Lanier Pl. Other places not refreshed today;
-// their days were advanced by one.
+// Correction Dec 3 (per Declan): the Dec 3 scope narrowing to Canyon Heights
+// + Condon St came from the Rent vs Buy thread and must NOT drive this
+// ranking. Ranking continues as usual across in-scope places. Blanchard,
+// Cody, Brigadoon and Masson restored to active picks Dec 3; Almond Ave,
+// both Vallejo St and Millard Ave removed from RULED_OUT_PICKS (Millard
+// still pending Dec 1, not re-added). Canyon and Condon re-added to the
+// file and verified live Dec 3 (Canyon $999,000, 51 days; Condon
+// $1,035,000, 42 days; no price change on either). Fremont refreshed live
+// Dec 3: one new single-family listing under the cap, 42548 Gage Ct,
+// listed Dec 2 ($1,198,000), added. Also checked on homedetails and left
+// out (listed earlier): 294 Grau Dr, 32993 Lake Bluestone St, 33181 Lake
+// Lanier Pl. Other places not refreshed today; their days advanced by one.
 // Prices and availability
 // change; every address links to the live listing so it can be re-checked
 // in one click. Refresh by re-running the same Zillow searches, not from
@@ -373,6 +375,7 @@ export const ZILLOW_PICKS = {
     { address: "1549 Arkell Rd", price: 429000, beds: null, baths: null, sqft: null, lot: "8,276 sqft", type: "Land", days: 18, note: "Rare flat lot, newly created parcel.", url: "https://www.zillow.com/homedetails/1549-Arkell-Rd-Walnut-Creek-CA-94598/466142072_zpid/" },
   ],
   "San Bruno": [
+    { address: "698 Masson Ave", price: 1098000, beds: 3, baths: 2, sqft: 1530, lot: "2,499 sqft lot", type: "House", days: 57, note: "Price cut $90,000 on Nov 13.", url: "https://www.zillow.com/homedetails/698-Masson-Ave-San-Bruno-CA-94066/15496631_zpid/" },
     { address: "110 Anza Way", price: 1088000, beds: 2, baths: 1, sqft: 840, lot: "5,000 sqft lot", type: "House", days: 11, note: "Listed Nov 21; trustee sale noted on listing. Cut $100,000 on Dec 1 to $1,088,000.", url: "https://www.zillow.com/homedetails/110-Anza-Way-San-Bruno-CA-94066/15498805_zpid/" },
     { address: "133 San Diego Ave", price: 1200000, beds: 3, baths: 2, sqft: 1140, lot: "5,187 sqft lot", type: "House", days: 12, note: "Listed Nov 19.", url: "https://www.zillow.com/homedetails/133-San-Diego-Ave-San-Bruno-CA-94066/15500964_zpid/" },
   ],
@@ -381,6 +384,7 @@ export const ZILLOW_PICKS = {
     { address: "180 Marylinn Dr", price: 995000, beds: 4, baths: 2, sqft: 1505, lot: "", type: "Condo", days: 4, note: "", url: "https://www.zillow.com/homedetails/180-Marylinn-Dr-Milpitas-CA-95035/19472199_zpid/" },
   ],
   "San Jose": [
+    { address: "3762 Brigadoon Way", price: 1000000, beds: 3, baths: 2, sqft: 1152, lot: "6,600 sqft lot", type: "House", days: 12, note: "Listed Nov 21.", schools: { elem: 5, middle: 8, high: 9 }, url: "https://www.zillow.com/homedetails/3762-Brigadoon-Way-San-Jose-CA-95121/19806616_zpid/" },
     { address: "1139 Bendmill Way", price: 999000, beds: 4, baths: 2, sqft: 1542, lot: "6,420 sqft lot", type: "House", days: 25, note: "Listed Nov 6.", url: "https://www.zillow.com/homedetails/1139-Bendmill-Way-San-Jose-CA-95121/19741369_zpid/" },
     { address: "4078 San Ramon Way", price: 975000, beds: 4, baths: 2, sqft: 1308, lot: "5,000 sqft lot", type: "House", days: 19, note: "Listed Nov 13.", url: "https://www.zillow.com/homedetails/4078-San-Ramon-Way-San-Jose-CA-95111/19732938_zpid/" },
     { address: "57 N 34th St", price: 899000, beds: 3, baths: 1, sqft: 1022, lot: "5,375 sqft lot", type: "House", days: 33, note: "Listed Oct 29; relisted Nov 28; fixer.", url: "https://www.zillow.com/homedetails/57-N-34th-St-San-Jose-CA-95116/19718199_zpid/" },
@@ -389,6 +393,8 @@ export const ZILLOW_PICKS = {
     { address: "915 E Julian St", price: 550000, beds: null, baths: null, sqft: null, lot: "4,356 sqft", type: "Land", days: 45, note: "Downtown infill lot; price cut $50,000 on Oct 8. Photos show a small existing florist building on the lot.", url: "https://www.zillow.com/homedetails/915-E-Julian-St-San-Jose-CA-95112/448917472_zpid/" },
   ],
   "Fremont": [
+    { address: "40468 Blanchard St", price: 1050000, beds: 4, baths: 2, sqft: 1298, lot: "5,300 sqft lot", type: "House", days: 20, note: "Listed Nov 13.", schools: { elem: 7, middle: 8, high: 7 }, flood: 1, fire: 1, url: "https://www.zillow.com/homedetails/40468-Blanchard-St-Fremont-CA-94538/25038032_zpid/" },
+    { address: "4928 Cody Ct", price: 1200000, beds: 3, baths: 2, sqft: 1078, lot: "6,000 sqft lot", type: "House", days: 7, note: "Listed Nov 25; deep dive Dec 1.", schools: { elem: 7, middle: 8, high: 7 }, url: "https://www.zillow.com/homedetails/4928-Cody-Ct-Fremont-CA-94538/25043993_zpid/" },
     { address: "38053 Canyon Heights Dr", price: 999000, beds: 3, baths: 2, sqft: 922, lot: "6,000 sqft lot", type: "House", days: 51, note: "Listed Oct 13; opening $900k, ceiling $925k, price-only.", url: "https://www.zillow.com/homedetails/38053-Canyon-Heights-Dr-Fremont-CA-94536/25018567_zpid/" },
     { address: "40302 Condon St", price: 1035000, beds: 3, baths: 1, sqft: 950, lot: "5,300 sqft lot", type: "House", days: 42, note: "Listed Oct 22 (relisted from $1,050,000 Sep 4); packet reviewed Dec 1.", schools: { elem: 9, middle: 8, high: 7 }, flood: 1, fire: 10, url: "https://www.zillow.com/homedetails/40302-Condon-St-Fremont-CA-94538/25035640_zpid/" },
     { address: "42548 Gage Ct", price: 1198000, beds: 3, baths: 2, sqft: 1240, lot: "5,040 sqft lot", type: "House", days: 1, note: "Listed Dec 2.", url: "https://www.zillow.com/homedetails/42548-Gage-Ct-Fremont-CA-94538/25041541_zpid/" },
@@ -470,14 +476,6 @@ export const RULED_OUT_PICKS = [
   { address: "36846 Niles Blvd", place: "Fremont", price: 1050000, reason: "Declan Dec 1: concrete slab next to the railroad track; rules it out for garden/DIY and adds rail noise. Do not recommend.", url: "https://www.zillow.com/homedetails/36846-Niles-Blvd-Fremont-CA-94536/25016491_zpid/" },
   { address: "37275 Dondero Way", place: "Fremont", price: 999888, reason: "Declan Dec 1: in a dangerous part of the neighborhood. Centerville is one of the five higher-crime Fremont neighborhoods (violent index 38 vs 29 citywide).", url: "https://www.zillow.com/homedetails/37275-Dondero-Way-Fremont-CA-94536/25006016_zpid/" },
   { address: "3864 Jamestown Rd", place: "Fremont", price: 1149000, reason: "FEMA Zone AE flood (only shortlist house in an SFHA, mandatory flood insurance) and Irvington is one of the five higher-crime Fremont neighborhoods (violent index 42 vs 29 citywide; property crime B-, car break-ins). Declan Dec 1 confirmed it is a higher-crime area for Fremont.", url: "https://www.zillow.com/homedetails/3864-Jamestown-Rd-Fremont-CA-94538/25041104_zpid/" },
-  { address: "40468 Blanchard St", place: "Fremont", price: 1050000, reason: "Declan Dec 2: out of active consideration after in-person visit Dec 1; only Canyon Heights and Condon St remain in scope. Still for sale.", url: "https://www.zillow.com/homedetails/40468-Blanchard-St-Fremont-CA-94538/25038032_zpid/" },
-  { address: "4928 Cody Ct", place: "Fremont", price: 1200000, reason: "Declan Dec 2: out of active consideration; only Canyon Heights and Condon St remain in scope. Still for sale.", url: "https://www.zillow.com/homedetails/4928-Cody-Ct-Fremont-CA-94538/25043993_zpid/" },
-  { address: "3876 Almond Ave", place: "Fremont", price: 1299000, reason: "Declan Dec 2: out of active consideration; only Canyon Heights and Condon St remain in scope. Also $1,299,000, over the $1.2M cap.", url: "https://www.redfin.com/CA/Fremont/3876-Almond-Ave-94538/home/1107653" },
-  { address: "38033 Vallejo St", place: "Fremont", price: 1299999, reason: "Declan Dec 2: out of active consideration; only Canyon Heights and Condon St remain in scope. Relisted Dec 2 at $1,299,999, over the $1.2M cap.", url: "https://www.zillow.com/homedetails/38033-Vallejo-St-Fremont-CA-94536/25016233_zpid/" },
-  { address: "37902 Vallejo St", place: "Fremont", price: 1099950, reason: "Declan Dec 2: out of active consideration; only Canyon Heights and Condon St remain in scope. Still for sale.", url: "https://www.redfin.com/CA/Fremont/37902-Vallejo-St-94536/home/1571860" },
-  { address: "3762 Brigadoon Way", place: "San Jose", price: 1000000, reason: "Declan Dec 2: out of active consideration; only Canyon Heights and Condon St remain in scope. Still for sale.", url: "https://www.zillow.com/homedetails/3762-Brigadoon-Way-San-Jose-CA-95121/19806616_zpid/" },
-  { address: "698 Masson Ave", place: "San Bruno", price: 1098000, reason: "Declan Dec 2: out of active consideration; only Canyon Heights and Condon St remain in scope. Still for sale.", url: "https://www.zillow.com/homedetails/698-Masson-Ave-San-Bruno-CA-94066/15496631_zpid/" },
-  { address: "4411 Millard Ave", place: "Fremont", price: 975000, reason: "Declan Dec 2: out of active consideration; went pending Dec 1. Still for sale if the pending falls through, do not re-add without asking.", url: "https://www.redfin.com/CA/Fremont/4411-Millard-Ave-94538/home/1512997" },
 ];
 
 // Dashboard place names that are neighbourhoods of a Zillow search city.
