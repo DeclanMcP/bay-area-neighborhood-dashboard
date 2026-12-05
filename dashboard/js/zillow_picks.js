@@ -1,0 +1,565 @@
+// Top picks from Zillow for the ranked areas.
+// Pulled from live Zillow search on 2026-11-07 (evening PT) with a
+// $1,200,000 price cap in every city: each pick was opened on its own
+// Zillow homedetails page and confirmed "For sale" at the listed price
+// that evening. Hercules, Dublin, Martinez and Petaluma picks were
+// pulled the same way on 2026-11-09 (morning PT). Newark, Castro Valley,
+// San Mateo and Fremont picks were refreshed the same way on 2026-11-10
+// (morning PT). Walnut Creek, San Jose, Dublin and Hercules picks were
+// refreshed the same way on 2026-11-11 (morning PT). San Bruno, Redwood
+// City, Martinez and Petaluma picks were refreshed the same way on
+// 2026-11-12 (morning PT). Milpitas, Newark, Castro Valley and San Mateo
+// picks were refreshed the same way on 2026-11-13 (morning PT). Walnut Creek,
+// San Jose, Dublin and Hercules picks were refreshed the same way on
+// 2026-11-14 (morning PT). San Bruno, Redwood City, Martinez and
+// Petaluma picks were refreshed the same way on 2026-11-15 (morning PT).
+// Fremont, Castro Valley, San Mateo and Newark picks were refreshed the
+// same way on 2026-11-16 (morning PT); 42650 Isle Royal St, Fremont
+// went pending and was dropped. Milpitas, Dublin, San Jose and Hercules
+// picks were refreshed the same way on 2026-11-17 (morning PT);
+// 1306 Mount Shasta Ave, Milpitas went under contract and 650 Turquoise
+// Dr, Hercules went pending, both dropped, and 2440 Poplar Dr, San Jose
+// cut $80,000 on Nov 16. No house under $1.2M is currently for sale in
+// Milpitas. San Bruno, Redwood City, Fremont and San Mateo picks were
+// refreshed the same way on 2026-11-18 (morning PT); 264 Santa Inez
+// Ave, San Bruno and 327 Center St and 344 E St, Redwood City went
+// pending, 1094 Montgomery Ave, San Bruno went off market, and 37062
+// Dutra Way, Fremont went under contract, all dropped; 528 Alden St,
+// Redwood City is the address now disclosed for the undisclosed 94063
+// listing; 3091 Glendale Ave, Redwood City, 40468 Blanchard St and
+// 4411 Millard Ave, Fremont are new. 1749 Shoreview Ave, San Mateo is
+// coming soon, not yet active, and 3415 La Selva St, San Mateo is a
+// foreclosure listing; neither added. San Jose, San Mateo, Redwood City
+// and San Bruno picks were refreshed the same way on 2026-11-19
+// (morning PT); nothing on file went pending or off market and no
+// on-file price changed. New: 1771 Ocala Ave, 422 Atlanta Ave, 1801
+// Seaview Dr, 782 N 15th St, 677 Elm St and 909 Vine St, San Jose;
+// 2634 Hosmer St, San Mateo; 108 Bonita Ave, Redwood City (cut $112,000
+// on Nov 18, bringing it under the cap). 1749 Shoreview Ave is still
+// coming soon and 3415 La Selva St is still a foreclosure; neither
+// added. 1036 Ramona Ave, San Jose is a Zillow Preview, not for sale;
+// not added. 3216 Bluebird Dr, San Jose stays out (teaser listing:
+// sold Nov 2025 for $2,015,000). Picks keep at most 5 houses per
+// place by Home score, so 2440 Poplar Dr, 2869 Corda Dr, 417 Vaughn
+// Ave, 782 N 15th St, 677 Elm St and 909 Vine St, San Jose, and 614
+// Warrington Ave, Redwood City, were dropped from the file (all still
+// for sale, just below the top 5); San Jose has 117 houses under the
+// cap in total, so the file holds only the top 5 by Home score.
+// Fremont, San Jose, San Mateo and Redwood City picks were refreshed
+// the same way on 2026-11-20 (morning PT); nothing on file went pending
+// or off market and no on-file price changed. New: 4744 Granado Ave,
+// 37902 Vallejo St, 33181 Lake Lanier Pl, 40302 Condon St, 246 Mowry
+// Ave, 3864 Jamestown Rd and 38053 Canyon Heights Dr, Fremont; 3802
+// Cas Dr, 160 Pierce Ave, 1782 Kammerer Ave, 4591 Thornhaven Way,
+// 4635 Mia Cir, 5069 Pharlap Ave, 1036 Ramona Ave, 2553 Suisun Ave,
+// 782 N 15th St, 677 Elm St, 909 Vine St, 523 Madera Ave and 1705
+// Adrian Way, San Jose; 614 Warrington Ave, Redwood City. 1036 Ramona
+// Ave is now for sale (was a Zillow Preview). 294 Grau Dr, Fremont is
+// coming soon, not yet active; 1749 Shoreview Ave, San Mateo is still
+// coming soon and 3415 La Selva St is still a foreclosure; neither
+// added. 3216 Bluebird Dr, San Jose stays out (teaser listing: sold
+// Nov 2025 for $2,015,000). Picks keep at most 5 houses per place by
+// Home score; San Jose has 122 houses under the cap in total, so the
+// file holds only the top 5 by Home score.
+// Dropped from the file (still for sale, below the top 5): 37902 Vallejo
+// St, 40302 Condon St, 37275 Dondero Way, 38053 Canyon Heights Dr,
+// 33181 Lake Lanier Pl, 33866 Gannet Ter and 3864 Jamestown Rd,
+// Fremont; 1782 Kammerer Ave, 2553 Suisun Ave, 5710 Orchard Park
+// Dr, 1771 Ocala Ave, 677 Elm St, 3802 Cas Dr, 160 Pierce Ave,
+// 4635 Mia Cir, 523 Madera Ave, 4591 Thornhaven Way, 5069 Pharlap
+// Ave, 782 N 15th St and 909 Vine St, San Jose; 614 Warrington Ave,
+// Redwood City.
+// San Bruno, San Jose, Fremont and Redwood City picks were refreshed
+// the same way on 2026-11-21 (morning PT); nothing on file went pending
+// or off market and no on-file price changed. New: 3762 Brigadoon Way,
+// 3802 Cas Dr, 160 Pierce Ave, 1782 Kammerer Ave, 4591 Thornhaven Way,
+// 4635 Mia Cir, 5069 Pharlap Ave, 1771 Ocala Ave and 2553 Suisun Ave,
+// San Jose; 110 Anza Way and 133 San Diego Ave, San Bruno; 32993 Lake
+// Bluestone St, 3864 Jamestown Rd, 37275 Dondero Way, 40302 Condon St,
+// 38053 Canyon Heights Dr, 33181 Lake Lanier Pl and 37902 Vallejo St,
+// Fremont; 614 Warrington Ave, Redwood City. 3864 Jamestown Rd cut
+// $10,000 on Nov 21. 903 Crystal Springs Rd, San Bruno is coming soon,
+// not yet active; 3216 Bluebird Dr, San Jose stays out (teaser listing:
+// sold Nov 2025 for $2,015,000). Picks keep at most 5 houses per
+// place by Home score; San Jose has 121 houses under the cap in total,
+// so the file holds only the top 5 by Home score.
+// Dropped from the file (still for sale, below the top 5): 1801 Seaview
+// Dr, 1782 Kammerer Ave, 2553 Suisun Ave, 1771 Ocala Ave, 3802 Cas Dr,
+// 160 Pierce Ave, 4635 Mia Cir, 4591 Thornhaven Way and 5069 Pharlap
+// Ave, San Jose; 37902 Vallejo St, 32993 Lake Bluestone St, 40302
+// Condon St, 37275 Dondero Way, 38053 Canyon Heights Dr, 33181 Lake
+// Lanier Pl and 3864 Jamestown Rd, Fremont; 614 Warrington Ave,
+// Redwood City.
+// San Mateo, San Jose, Fremont and Redwood City picks were refreshed
+// the same way on 2026-11-22 (morning PT); nothing on file went pending
+// or off market and no on-file house changed price. 927 Shoreline Dr,
+// San Mateo is a condo, not a house; it stays in the file as a labeled
+// condo only, cut $51,000 on Nov 19 to $1,099,000. New: 1749 Shoreview
+// Ave (now active, was coming soon) and 1614 2nd Ave, San Mateo; 1801
+// Seaview Dr, 417 Vaughn Ave, 220 N 17th St, 4605 Tango Way, 1819
+// Perrone Cir and 3326 Pepper Tree Ln, San Jose; 32993 Lake Bluestone
+// St, 37902 Vallejo St, 33181 Lake Lanier Pl, 37275 Dondero Way, 38053
+// Canyon Heights Dr, 40302 Condon St, 3864 Jamestown Rd (cut $10,000 on
+// Nov 21) and 33866 Gannet Ter, Fremont; 614 Warrington Ave, Redwood
+// City. 294 Grau Dr, Fremont is still coming soon; 3415 La Selva St,
+// San Mateo is still a foreclosure; 3216 Bluebird Dr, San Jose stays
+// out (teaser listing: sold Nov 2025 for $2,015,000). Picks keep at most
+// 5 houses per place by Home score; San Jose has 120 houses under the
+// cap in total, so the file holds only the top 5 by Home score.
+// Dropped from the file (still for sale, below the top 5): 1801 Seaview
+// Dr, 417 Vaughn Ave, 3326 Pepper Tree Ln, 1819 Perrone Cir, 4605 Tango
+// Way and 220 N 17th St, San Jose; 32993 Lake Bluestone St, 37902
+// Vallejo St, 40302 Condon St, 37275 Dondero Way, 38053 Canyon Heights
+// Dr, 33181 Lake Lanier Pl, 3864 Jamestown Rd and 33866 Gannet Ter,
+// Fremont; 614 Warrington Ave, Redwood City.
+// San Bruno, San Jose, Fremont and Redwood City picks were refreshed
+// the same way on 2026-11-23 (morning PT); 998 Hensley Ave, San Bruno
+// went off market and was dropped; no on-file price changed. New:
+// 1801 Seaview Dr, 417 Vaughn Ave, 600 N 17th St, 1544 June Ave, 3802
+// Cas Dr, 338 S 19th St and 504 Hannah St, San Jose; 38053 Canyon
+// Heights Dr, 37275 Dondero Way, 3864 Jamestown Rd, 40302 Condon St,
+// 32993 Lake Bluestone St, 37902 Vallejo St and 33181 Lake Lanier Pl,
+// Fremont; 614 Warrington Ave, Redwood City. 903 Crystal Springs Rd,
+// San Bruno is coming soon, not yet active; 3216 Bluebird Dr, San Jose
+// stays out (teaser listing: sold Nov 2025 for $2,015,000). 36846 Niles
+// Blvd, Fremont went pending twice and was relisted Nov 7. Picks keep
+// at most 5 houses per place by Home score; San Jose has 120 houses
+// under the cap in total, so the file holds only the top 5 by Home score.
+// Dropped from the file (still for sale, below the top 5): 1801 Seaview
+// Dr, 1544 June Ave, 3802 Cas Dr, 417 Vaughn Ave, 338 S 19th St, 600 N
+// 17th St and 504 Hannah St, San Jose; 40302 Condon St, 37902 Vallejo
+// St, 32993 Lake Bluestone St, 38053 Canyon Heights Dr, 37275 Dondero
+// Way, 33181 Lake Lanier Pl and 3864 Jamestown Rd, Fremont; 614
+// Warrington Ave, Redwood City.
+// San Mateo, San Bruno, Redwood City and San Jose picks were refreshed
+// the same way on 2026-11-24 (morning PT); nothing on file went pending
+// or off market and no on-file price changed. New: 614 Warrington Ave,
+// Redwood City; 1782 Kammerer Ave, 29 S 21st St, 3802 Cas Dr, 1199 Park
+// Ave, 4635 Mia Cir, 160 Pierce Ave, 4591 Thornhaven Way, 5069 Pharlap
+// Ave, 1759 Scott St and 0 Cinnabar Hills Rd, San Jose. 3415 La Selva
+// St, San Mateo is a foreclosure listing; not added. 945 Thackeray Ln,
+// San Jose is a multi-unit income property; not added. 903 Crystal
+// Springs Rd, San Bruno went pending Nov 24 at $830,000; it was coming
+// soon and never on file. 3216 Bluebird Dr, San Jose stays out (teaser
+// listing: sold Nov 2025 for $2,015,000). Picks keep at most 5 houses per
+// place by Home score; San Jose has 119 houses under the cap in total,
+// so the file holds only the top 5 by Home score.
+// Dropped from the file (still for sale, below the top 5): 1782 Kammerer
+// Ave, 29 S 21st St, 3802 Cas Dr, 1199 Park Ave, 4635 Mia Cir, 160 Pierce
+// Ave, 4591 Thornhaven Way, 5069 Pharlap Ave, 1759 Scott St and 0
+// Cinnabar Hills Rd, San Jose; 528 Alden St, Redwood City.
+// Fremont, San Mateo, San Jose and Redwood City picks were refreshed
+// the same way on 2026-11-25 (morning PT); 2634 Hosmer St, San Mateo
+// went pending and was dropped; no on-file price changed. New: 37062
+// Dutra Way, Fremont, back on file after going under contract Nov 18,
+// cut $25,000 on Nov 24 to $825,000. 294 Grau Dr, Fremont is still
+// coming soon; 3415 La Selva St, San Mateo is still a foreclosure;
+// 3216 Bluebird Dr, San Jose stays out (teaser listing: sold Nov 2025
+// for $2,015,000). Picks keep at most 5 houses per place by Home score;
+// San Jose has 118 houses under the cap in total, so the file holds only
+// the top 5 by Home score.
+// Dropped from the file (still for sale, below the top 5): 40302 Condon
+// St, 246 Mowry Ave, 37902 Vallejo St, 32993 Lake Bluestone St, 37275
+// Dondero Way, 38053 Canyon Heights Dr, 33181 Lake Lanier Pl, 3864
+// Jamestown Rd and 33866 Gannet Ter, Fremont; 1801 Seaview Dr, 3802 Cas
+// Dr, 417 Vaughn Ave, 7001 Avenida Rotella, 1001 Obrien Ct, 1819 Perrone
+// Cir and 4605 Tango Way, San Jose; 528 Alden St, Redwood City.
+// San Bruno, San Jose, Fremont and San Mateo picks were refreshed
+// the same way on 2026-11-26 (morning PT); 1705 Adrian Way, San Jose
+// went pending and was dropped; 3279 Washington Blvd, Fremont went off
+// market (and is a multifamily, not a house) and was dropped; no on-file
+// price changed. New: 4928 Cody Ct, 32993 Lake Bluestone St, 33181 Lake
+// Lanier Pl, 38053 Canyon Heights Dr, 37275 Dondero Way, 33866 Gannet
+// Ter, 40302 Condon St, 246 Mowry Ave, 3864 Jamestown Rd and 37902
+// Vallejo St, Fremont; 0 Cinnabar Hills Rd (cut $5,000 on Nov 25), 160
+// Pierce Ave, 1199 Park Ave, 1759 Scott St, 1782 Kammerer Ave, 188 N
+// 18th St, 857 Delmas Ave, 106 N 31st St, 230 S 10th St (cut $198,000 on
+// Nov 19), 1248 S 2nd St, 2479 Ocala Ave and 1031 Delmas Ave, San Jose.
+// 110 Anza Way, San Bruno shows a trustee sale note. 294 Grau Dr,
+// Fremont is still coming soon; 3415 La Selva St, San Mateo is still a
+// foreclosure; 945 Thackeray Ln, San Jose is a multi-unit income
+// property; 3216 Bluebird Dr, San Jose stays out (teaser listing: sold
+// Nov 2025 for $2,015,000). Picks keep at most 5 houses per place by
+// Home score; San Jose has 108 results under the cap in total (including
+// new-construction communities), so the file holds only the top 5 by
+// Home score.
+// Dropped from the file (still for sale, below the top 5): 4928 Cody Ct,
+// 246 Mowry Ave, 40302 Condon St, 37902 Vallejo St, 32993 Lake Bluestone
+// St, 37275 Dondero Way, 38053 Canyon Heights Dr, 33181 Lake Lanier Pl,
+// 3864 Jamestown Rd and 33866 Gannet Ter, Fremont; 1782 Kammerer Ave,
+// 106 N 31st St, 857 Delmas Ave, 1199 Park Ave, 160 Pierce Ave, 188 N
+// 18th St, 1759 Scott St, 2479 Ocala Ave, 230 S 10th St, 1248 S 2nd St
+// and 0 Cinnabar Hills Rd, San Jose. 1031 Delmas Ave, San Jose stays on
+// file as the 5th house there (74.2, just behind 1036 Ramona Ave).
+// Redwood City, San Jose, Fremont and San Mateo picks were refreshed
+// the same way on 2026-11-27 (morning PT); nothing on file went pending
+// or off market and no on-file price changed. New: 528 Alden St, Redwood
+// City; 1376 Suffolk Dr, 3802 Cas Dr, 160 Pierce Ave, 1782 Kammerer Ave,
+// 4591 Thornhaven Way, 4635 Mia Cir, 5069 Pharlap Ave, 1771 Ocala Ave,
+// 2553 Suisun Ave, 782 N 15th St, 909 Vine St, 523 Madera Ave, 4078 San
+// Ramon Way, 338 S 19th St, 417 Vaughn Ave and 3326 Pepper Tree Ln, San
+// Jose; 4928 Cody Ct and 32993 Lake Bluestone St, Fremont. 1376 Suffolk
+// Dr was listed Nov 26 and 4928 Cody Ct was listed Nov 26, both after the
+// Nov 26 run. 417 Vaughn Ave was listed Oct 23 at $1,190,000, removed Nov
+// 7, relisted Nov 12 at $990,000. 294 Grau Dr, Fremont is still coming
+// soon; 3415 La Selva St, San Mateo is still a foreclosure; 3216 Bluebird
+// Dr, San Jose stays out (teaser listing: sold Nov 2025 for $2,015,000).
+// Picks keep at most 5 houses per place by Home score; San Jose has 114
+// houses under the cap in total, Redwood City 6, Fremont 15 in the
+// verified main list, San Mateo 5, so the file holds only the top 5 by
+// Home score.
+// Dropped from the file (still for sale, below the top 5): 4928 Cody Ct
+// and 32993 Lake Bluestone St, Fremont; 1782 Kammerer Ave, 2553 Suisun
+// Ave, 1376 Suffolk Dr, 4078 San Ramon Way, 1771 Ocala Ave, 3802 Cas Dr,
+// 417 Vaughn Ave, 160 Pierce Ave, 4635 Mia Cir, 338 S 19th St, 3326
+// Pepper Tree Ln, 523 Madera Ave, 4591 Thornhaven Way, 5069 Pharlap Ave,
+// 782 N 15th St and 909 Vine St, San Jose; 528 Alden St, Redwood City.
+// San Bruno, San Jose, Fremont and San Mateo picks were refreshed the
+// same way on 2026-11-28 (morning PT); 1055 San Mateo Ave, San Bruno
+// went off market and was dropped; no on-file price changed. New:
+// 1338 Sunnycrest Cir, 4920 Rice Dr, 952 N 6th St and 1376 Suffolk Dr,
+// San Jose, all listed Nov 27. 1376 Suffolk Dr was listed Nov 27 per
+// today's homedetails check (yesterday's note said Nov 26). 4928 Cody
+// Ct, Fremont was listed Nov 26, already reported. 294 Grau Dr, Fremont
+// is still coming soon; 3415 La Selva St, San Mateo is still a
+// foreclosure; 3216 Bluebird Dr, San Jose stays out (teaser listing:
+// sold Nov 2025 for $2,015,000). One Fremont result sits behind Zillow's
+// sign-in notice and could not be checked. Picks keep at most 5 houses
+// per place by Home score; San Jose has 115 houses under the cap in
+// total, Fremont 20, San Bruno 3, San Mateo 5, so the file holds only
+// the top 5 by Home score.
+// Dropped from the file (still for sale, below the top 5): 1338
+// Sunnycrest Cir (68.9), 4920 Rice Dr (58.1), 952 N 6th St (54.5) and
+// 1376 Suffolk Dr (68.9), San Jose, all listed Nov 27 and scored below
+// the San Jose top 5; the 4 new listings are reported in the digest
+// even though they are not in the file.
+// Redwood City, San Jose, Fremont and San Bruno picks were refreshed
+// the same way on 2026-11-29 (morning PT); 1036 Ramona Ave, San Jose
+// went pending Nov 28 and was dropped; no on-file price changed. New:
+// 3361 San Onofre Ct, San Jose, listed Nov 29 (58.8, below the San
+// Jose top 5; reported in the digest even though not in the file).
+// 1139 Bendmill Way enters the San Jose top 5 (70.5) in Ramona's place.
+// 294 Grau Dr, Fremont is still coming soon; 3216 Bluebird Dr, San Jose
+// stays out (teaser listing: sold Nov 2025 for $2,015,000). One Fremont
+// result sits behind Zillow's sign-in notice and could not be checked.
+// Four San Jose cards from the first scan (1112 Lantern Ct, 1362 San
+// Ramon Dr, 419 Thackeray Dr, 1256 Pharlap Dr) could not be found on a
+// re-check and were not scored; the similar-named houses in the search
+// (3281 Lantern Way, 4078 San Ramon Way, 945 Thackeray Ln, 5069 Pharlap
+// Ave) were checked on homedetails and scored below the top 5; see
+// dropped list. One more Redwood City house under the
+// cap has no disclosed address ($998,950 fixer, listed Nov 27) and was
+// not added, since it cannot be verified or tract-matched. San Mateo
+// was not refreshed today; its days were advanced by one. Picks keep at
+// most 5 houses per place by Home score; San Jose has 115 houses under
+// the cap in total, Redwood City 7, Fremont 20, San Bruno 3, so the
+// file holds only the top 5 by Home score.
+// Dropped from the file (still for sale, below the top 5): 106 N 31st
+// St (69.6), 1376 Suffolk Dr (68.9), 188 N 18th St (63.0), 541 Madera
+// Ave (61.2), 3361 San Onofre Ct (58.8), 782 N 15th St (57.5), 230 S
+// 10th St (57.0), 909 Vine St (54.2) and 1248 S 2nd St (53.3), San Jose;
+// 528 Alden St (63.5), Redwood City. 4078 San Ramon Way (67.9), 945
+// Thackeray Ln (59.1), 5069 Pharlap Ave (59.1) and 3281 Lantern Way
+// (59.0), San Jose, were also checked on homedetails and scored below
+// the top 5.
+// San Mateo, Redwood City, San Jose and Fremont picks were refreshed
+// the same way on 2026-11-30 (morning PT); nothing on file went pending
+// or off market and no on-file price changed. No house was listed since
+// the Nov 29 run. New to the file: 44 San Jose houses and 10 Fremont
+// houses, all homedetails-verified for sale under the $1.2M cap, plus
+// 528 Alden St, Redwood City, back on file after being dropped Nov 27.
+// 57 N 34th St (69.5), 4078 San Ramon Way (68.0) and 1771 Ocala Ave
+// (67.4) enter the San Jose top 5; 376 Hull Ave, 422 Atlanta Ave and
+// 1031 Delmas Ave drop out of it. 294 Grau Dr, Fremont is still coming
+// soon; 3415 La Selva St, San Mateo is still a foreclosure; 3216
+// Bluebird Dr, San Jose stays out (teaser listing: sold Nov 2025 for
+// $2,015,000). The Redwood City undisclosed fixer ($998,950) still has
+// no disclosed address and was not added; the San Jose undisclosed
+// house ($978,888, 95126) was not added either. About 60 more San Jose
+// houses under the cap showed only in Zillow carousels and were not
+// opened on homedetails, so they are unverified and not scored. San
+// Bruno was not refreshed today; its days were advanced by one. Picks
+// keep at most 5 houses per place by Home score; San Jose has 113
+// houses under the cap in total, Redwood City 7, Fremont 20, San Mateo
+// 5, so the file holds only the top 5 by Home score.
+// Dropped from the file (still for sale, below the top 5): 3989 Ezie
+// St (67.3), 1544 June Ave (67.2), 3802 Cas Dr (66.9), 422 Atlanta Ave
+// (66.5), 376 Hull Ave (66.3), 1031 Delmas Ave (65.8), 7001 Avenida
+// Rotella (65.1), 1001 Obrien Ct (64.9), 417 Vaughn Ave (64.9), 204 N
+// 24th St (63.7), 160 Pierce Ave (63.6), 182 Kayak Dr (63.5), 3326
+// Pepper Tree Ln (62.9), 188 N 18th St (62.8), 4591 Thornhaven Way
+// (60.9), 2440 Poplar Dr (60.7), 2479 Ocala Ave (60.1), 374 Marquetry
+// Ct (59.8), 1120 Park Ave (59.6), 5069 Pharlap Ave (59.5), 4605 Tango
+// Way (58.4), 209 McCreery Ave (58.2), 219 Laumer Ave (58.2), 496
+// Savstrom Way (57.4), 2730 Murtha Dr (57.2), 3819 Nash Ct (56.4),
+// 2788 Tanglewood Dr (55.6), 4016 San Bernardino Way (55.2), 521 Santa
+// Ana Ave (54.8), 770 Tallent Ave (54.0), 520 S Capitol Ave (53.4),
+// 1080 S 8th St (53.3), 1572 Firestone Loop (52.5), 2869 Corda Dr
+// (52.2), 734 Overland Way (52.1), 600 N 17th St (51.8), 325 E Saint
+// John St (48.0), 1560 Firestone Loop (47.1), 639 Jackson St (44.3),
+// 505 S 13th St (44.1), 532 McKendrie St (39.0), 504 Hannah St (38.1),
+// 183 N 7th St (36.9) and 85 S Keeble Ave (35.5), San Jose; 246 Mowry
+// Ave (72.7), 4928 Cody Ct (72.4), 40302 Condon St (72.2), 37902
+// Vallejo St (71.8), 37275 Dondero Way (71.3), 38053 Canyon Heights Dr
+// (71.2), 32993 Lake Bluestone St (70.7), 33181 Lake Lanier Pl (67.3),
+// 3864 Jamestown Rd (66.7) and 33866 Gannet Ter (65.7), Fremont; 528
+// Alden St (62.8), Redwood City.
+// San Bruno, Redwood City, San Jose and Fremont picks were refreshed
+// the same way on 2026-12-01 (morning PT). 4744 Granado Ave, Fremont
+// went pending and was dropped. 3864 Jamestown Rd, Fremont cut $39,000
+// to $1,149,000 on Dec 1 (was $1,188,000, $1,198,000 Oct 14). New to
+// the file: 3361 San Onofre Ct, San Jose
+// (2 days); 1338 Sunnycrest Cir, 4920 Rice Dr and 1376 Suffolk Dr, San
+// Jose; 37275 Dondero Way, 33866 Gannet Ter, 4928 Cody Ct and 38053
+// Canyon Heights Dr, Fremont. 294 Grau Dr, Fremont is still coming
+// soon; 3415 La Selva St, San Mateo is still a foreclosure; 3216
+// Bluebird Dr, San Jose stays out (teaser listing: sold Nov 2025 for
+// $2,015,000). The Redwood City undisclosed fixer ($998,950) still has
+// no disclosed address and was not added; the San Jose undisclosed
+// house ($978,888, 95126) was not added either. San Mateo was not
+// refreshed today; its days were advanced by one. Picks keep at most
+// 5 houses per place by Home score; San Jose has 105 houses under the
+// cap in total, Redwood City 6, Fremont 18, San Bruno 3, so the file
+// holds only the top 5 by Home score.
+// Dropped from the file (still for sale, below the top 5): 1771 Ocala
+// Ave (67.2), 1338 Sunnycrest Cir (61.2), 3361 San Onofre Ct (59.4)
+// and 4920 Rice Dr (55.3), San Jose; 37062 Dutra Way (72.8), 38053
+// Canyon Heights Dr (71.1), 33866 Gannet Ter (70.8) and 3864 Jamestown
+// Rd (68.3), Fremont.
+
+// San Mateo, San Bruno, Redwood City and San Jose picks were refreshed
+// the same way on 2026-12-02 (morning PT); nothing on file went pending
+// or off market. 110 Anza Way, San Bruno cut $100,000 on Dec 1 to
+// $1,088,000. New: 1349 E Julian St, San Jose, listed Dec 1 ($949,888).
+// 3415 La Selva St, San Mateo is still a foreclosure; 3216 Bluebird Dr,
+// San Jose stays out (teaser listing: sold Nov 2025 for $2,015,000).
+// The Redwood City undisclosed fixer ($998,950) still has no disclosed
+// address and was not added. Fremont was not refreshed today; its days
+// were advanced by one. Picks keep at most 5 houses per place by Home
+// score; San Jose has 105 houses under the cap in total, Redwood City
+// 6, Fremont 18, San Mateo 5, San Bruno 3, so the file holds only the
+// top 5 by Home score.
+// Dropped from the file (still for sale, below the top 5): 1349 E Julian
+// St (64.2), San Jose, listed Dec 1; reported in the digest even though
+// not in the file. 3361 San Onofre Ct (59.4), 1338 Sunnycrest Cir (61.2)
+// and 4920 Rice Dr (55.3), San Jose, checked on homedetails and scored
+// below the top 5.
+
+// Scope narrowed Dec 2 (Declan, Rent vs Buy chat): only 38053 Canyon
+// Heights Dr and 40302 Condon St, Fremont, remain in consideration.
+// Correction Dec 3 (per Declan): the Dec 3 scope narrowing to Canyon Heights
+// + Condon St came from the Rent vs Buy thread and must NOT drive this
+// ranking. Ranking continues as usual across in-scope places. Blanchard,
+// Cody, Brigadoon and Masson restored to active picks Dec 3; Almond Ave,
+// both Vallejo St and Millard Ave removed from RULED_OUT_PICKS (Millard
+// still pending Dec 1, not re-added). Canyon and Condon re-added to the
+// file and verified live Dec 3 (Canyon $999,000, 51 days; Condon
+// $1,035,000, 42 days; no price change on either). Fremont refreshed live
+// Dec 3: one new single-family listing under the cap, 42548 Gage Ct,
+// listed Dec 2 ($1,198,000), added. Also checked on homedetails and left
+// out (listed earlier): 294 Grau Dr, 32993 Lake Bluestone St, 33181 Lake
+// Lanier Pl. Other places not refreshed today; their days advanced by one.
+// San Mateo, San Bruno, Redwood City and San Jose picks were refreshed
+// the same way on 2026-12-04 (morning PT). Pending and dropped: 1749
+// Shoreview Ave and 1614 2nd Ave, San Mateo (both pending Dec 3, prices
+// unchanged); 1139 Bendmill Way, San Jose (pending Dec 2, price
+// unchanged). New: 1924 Middlefield Rd, Redwood City, listed Dec 3
+// ($898,000); 1195 Spiro Dr, 7082 Via Serena, 6413 Du Sault Dr, 4760
+// Lyric Ln, 1476 Ford Ave, 5114 Archangel Dr and 2017 Sullivan Ave, San
+// Jose, all listed Dec 2-4; 998 Hensley Ave and 903 Crystal Springs Rd,
+// San Bruno, both back on the market Dec 2 after being off market /
+// pending in November (first listed Nov 4 and Nov 21). Also checked on
+// homedetails and left out: the undisclosed San Jose 95111 house listed
+// Dec 4 ($948,888; no street address disclosed, so it cannot be
+// tract-matched or scored); 1349 E Julian St, San Jose, still for sale
+// at $949,888; the undisclosed Redwood City 94061 house ($998,950, 6
+// days, listed earlier); 3415 La Selva St, San Mateo is still a
+// foreclosure, not a for-sale listing. Fremont was not refreshed today;
+// its days advanced by one, and the six Fremont / San Jose homedetails
+// pages were verified live (Blanchard 21 days, Brigadoon 13, Cody 9,
+// Condon 43, Gage Ct 2, Canyon 52; no price change on any of them).
+// Picks keep at most 5 houses per place by Home score; San Jose has 106
+// houses under the cap in total, so the file holds only the top 5 by
+// Home score. Dropped from the file (still for sale, below the top 5):
+// 7082 Via Serena (67.7), 4078 San Ramon Way (67.5), 1376 Suffolk Dr
+// (67.5), 1195 Spiro Dr (66.9), 2017 Sullivan Ave (66.0) and 4760 Lyric
+// Ln (61.1), San Jose; 827 Chestnut St (63.3), Redwood City. The new San
+// Jose listings above were all reported in the digest with their scores
+// even though most are not kept in the file.
+// San Mateo, Redwood City, Menlo Park and Burlingame picks were refreshed
+// the same way on 2026-12-05 (morning PT). New: 62 Murray Ct, Redwood City,
+// listed Dec 4 ($1,099,950, 73.5); 358 Ivy Dr, Menlo Park, listed Dec 3
+// ($1,200,000, at the cap, 78.6) and 549 6th Ave, Menlo Park ($860,000,
+// 69.7), Menlo Park's first picks. 3419 La Selva St, San Mateo cut $49,300
+// on Dec 4 to $948,700. 424 5th Ave, Redwood City verified live, still for
+// sale at $875,000, 92 days; no price change since the Nov 14 cut. 827
+// Chestnut St, Redwood City re-checked on homedetails (listed Oct 23,
+// $989,000, 42 days). No single-family house under $1.2M is currently for
+// sale in Burlingame (only 2 condos under the cap). 3415 La Selva St, San
+// Mateo is still a foreclosure; the undisclosed Redwood City 94061 house
+// ($998,950, listed Nov 28) still has no street address disclosed, so it
+// cannot be tract-matched or scored. Picks keep at most 5 houses per place
+// by Home score, so 614 Warrington Ave (63.3) and 827 Chestnut St (63.2),
+// Redwood City, were dropped from the file (both still for sale, below the
+// top 5). Other places not refreshed today; their days advanced by one.
+// Prices and availability
+// change; every address links to the live listing so it can be re-checked
+// in one click. Refresh by re-running the same Zillow searches, not from
+// email alerts.
+
+export const ZILLOW_PICKS = {
+  "Walnut Creek": [
+    { address: "2365 Parish Dr", price: 1050000, beds: 3, baths: 2, sqft: 1502, lot: "9,583 sqft lot", type: "House", days: 17, note: "Price cut $50,000 on Nov 13.", url: "https://www.zillow.com/homedetails/2365-Parish-Dr-Walnut-Creek-CA-94598/18384442_zpid/" },
+    { address: "2520 San Miguel Dr", price: 1198000, beds: 3, baths: 2, sqft: 1350, lot: "6,534 sqft lot", type: "House", days: 41, note: "", url: "https://www.zillow.com/homedetails/2520-San-Miguel-Dr-Walnut-Creek-CA-94596/18415833_zpid/" },
+    { address: "2573 Decca Ln", price: 1080000, beds: 4, baths: 4, sqft: 1678, lot: "0.28-acre lot", type: "House", days: 129, note: "", url: "https://www.zillow.com/homedetails/2573-Decca-Ln-Walnut-Creek-CA-94597/18408060_zpid/" },
+    { address: "1941 Argonne Dr", price: 1198000, beds: 4, baths: 3, sqft: 2030, lot: "10,018 sqft lot", type: "House", days: 115, note: "", url: "https://www.zillow.com/homedetails/1941-Argonne-Dr-Walnut-Creek-CA-94598/18384134_zpid/" },
+    { address: "1942 Almond Ave", price: 1035000, beds: 2, baths: 1, sqft: 681, lot: "10,018 sqft lot", type: "House", days: 16, note: "", url: "https://www.zillow.com/homedetails/1942-Almond-Ave-Walnut-Creek-CA-94596/18413091_zpid/" },
+    { address: "40 Rodrigues Ln", price: 525000, beds: null, baths: null, sqft: null, lot: "1.83 acres", type: "Land", days: 4, note: "Unimproved land in a gated community, marketed as a build-your-dream-home lot.", url: "https://www.zillow.com/homedetails/40-Rodrigues-Ln-Walnut-Creek-CA-94597/95395286_zpid/" },
+    { address: "1549 Arkell Rd", price: 429000, beds: null, baths: null, sqft: null, lot: "8,276 sqft", type: "Land", days: 19, note: "Rare flat lot, newly created parcel.", url: "https://www.zillow.com/homedetails/1549-Arkell-Rd-Walnut-Creek-CA-94598/466142072_zpid/" },
+  ],
+  "San Bruno": [
+    { address: "698 Masson Ave", price: 1098000, beds: 3, baths: 2, sqft: 1530, lot: "2,499 sqft lot", type: "House", days: 59, note: "Price cut $90,000 on Nov 13.", url: "https://www.zillow.com/homedetails/698-Masson-Ave-San-Bruno-CA-94066/15496631_zpid/" },
+    { address: "110 Anza Way", price: 1088000, beds: 2, baths: 1, sqft: 840, lot: "5,000 sqft lot", type: "House", days: 13, note: "Listed Nov 21; trustee sale noted on listing. Cut $100,000 on Dec 1 to $1,088,000.", url: "https://www.zillow.com/homedetails/110-Anza-Way-San-Bruno-CA-94066/15498805_zpid/" },
+    { address: "133 San Diego Ave", price: 1200000, beds: 3, baths: 2, sqft: 1140, lot: "5,187 sqft lot", type: "House", days: 14, note: "Listed Nov 19.", url: "https://www.zillow.com/homedetails/133-San-Diego-Ave-San-Bruno-CA-94066/15500964_zpid/" },
+    { address: "998 Hensley Ave", price: 1195000, beds: 5, baths: 3, sqft: 1913, lot: "2,499 sqft lot", type: "House", days: 2, note: "Listed Nov 4; off market Nov 23; relisted Dec 2.", url: "https://www.zillow.com/homedetails/998-Hensley-Ave-San-Bruno-CA-94066/15496375_zpid/" },
+    { address: "903 Crystal Springs Rd", price: 830000, beds: 2, baths: 1, sqft: 820, lot: "2,750 sqft lot", type: "House", days: 14, note: "Listed Nov 21; pending Nov 24; back on market Dec 2.", url: "https://www.zillow.com/homedetails/903-Crystal-Springs-Rd-San-Bruno-CA-94066/15499232_zpid/" },
+  ],
+  "Milpitas": [
+    { address: "1418 Lavender Loop", price: 998000, beds: 3, baths: 3, sqft: 1631, lot: "1,294 sqft lot", type: "Townhouse", days: 31, note: "", url: "https://www.zillow.com/homedetails/1418-Lavender-Loop-Milpitas-CA-95035/300480687_zpid/" },
+    { address: "180 Marylinn Dr", price: 995000, beds: 4, baths: 2, sqft: 1505, lot: "", type: "Condo", days: 5, note: "", url: "https://www.zillow.com/homedetails/180-Marylinn-Dr-Milpitas-CA-95035/19472199_zpid/" },
+  ],
+  "San Jose": [
+    { address: "3762 Brigadoon Way", price: 1000000, beds: 3, baths: 2, sqft: 1152, lot: "6,600 sqft lot", type: "House", days: 14, note: "Listed Nov 21.", schools: { elem: 5, middle: 8, high: 9 }, url: "https://www.zillow.com/homedetails/3762-Brigadoon-Way-San-Jose-CA-95121/19806616_zpid/" },
+    { address: "57 N 34th St", price: 899000, beds: 3, baths: 1, sqft: 1022, lot: "5,375 sqft lot", type: "House", days: 35, note: "Listed Oct 29; relisted Nov 28; fixer.", url: "https://www.zillow.com/homedetails/57-N-34th-St-San-Jose-CA-95116/19718199_zpid/" },
+    { address: "5114 Archangel Dr", price: 1190000, beds: 4, baths: 3, sqft: 1981, lot: "2,470 sqft lot", type: "House", days: 2, note: "Listed Dec 3 or 4; no list date shown.", url: "https://www.zillow.com/homedetails/5114-Archangel-Dr-San-Jose-CA-95002/54769636_zpid/" },
+    { address: "6413 Du Sault Dr", price: 849000, beds: 2, baths: 2, sqft: 1076, lot: "6,600 sqft lot", type: "House", days: 1, note: "Listed Dec 3 or 4; no list date shown.", url: "https://www.zillow.com/homedetails/6413-Du-Sault-Dr-San-Jose-CA-95119/19838272_zpid/" },
+    { address: "1476 Ford Ave", price: 999000, beds: 3, baths: 2, sqft: 1344, lot: "5,200 sqft lot", type: "House", days: 2, note: "Listed Dec 2.", url: "https://www.zillow.com/homedetails/1476-Ford-Ave-San-Jose-CA-95110/19684068_zpid/" },
+    { address: "819 Boulder Dr", price: 288000, beds: null, baths: null, sqft: null, lot: "0.47 acres", type: "Land", days: 4, note: "Level residential lot, zoned R1B1, public sewer.", url: "https://www.zillow.com/homedetails/819-Boulder-Dr-San-Jose-CA-95132/153466762_zpid/" },
+    { address: "915 E Julian St", price: 550000, beds: null, baths: null, sqft: null, lot: "4,356 sqft", type: "Land", days: 46, note: "Downtown infill lot; price cut $50,000 on Oct 8. Photos show a small existing florist building on the lot.", url: "https://www.zillow.com/homedetails/915-E-Julian-St-San-Jose-CA-95112/448917472_zpid/" },
+  ],
+  "Fremont": [
+    { address: "40468 Blanchard St", price: 1050000, beds: 4, baths: 2, sqft: 1298, lot: "5,300 sqft lot", type: "House", days: 22, note: "Listed Nov 13.", schools: { elem: 7, middle: 8, high: 7 }, flood: 1, fire: 1, url: "https://www.zillow.com/homedetails/40468-Blanchard-St-Fremont-CA-94538/25038032_zpid/" },
+    { address: "4928 Cody Ct", price: 1200000, beds: 3, baths: 2, sqft: 1078, lot: "6,000 sqft lot", type: "House", days: 10, note: "Listed Nov 25; deep dive Dec 1.", schools: { elem: 7, middle: 8, high: 7 }, url: "https://www.zillow.com/homedetails/4928-Cody-Ct-Fremont-CA-94538/25043993_zpid/" },
+    { address: "38053 Canyon Heights Dr", price: 999000, beds: 3, baths: 2, sqft: 922, lot: "6,000 sqft lot", type: "House", days: 53, note: "Listed Oct 13; opening $900k, ceiling $925k, price-only.", url: "https://www.zillow.com/homedetails/38053-Canyon-Heights-Dr-Fremont-CA-94536/25018567_zpid/" },
+    { address: "40302 Condon St", price: 1035000, beds: 3, baths: 1, sqft: 950, lot: "5,300 sqft lot", type: "House", days: 44, note: "Listed Oct 22 (relisted from $1,050,000 Sep 4); packet reviewed Dec 1.", schools: { elem: 9, middle: 8, high: 7 }, flood: 1, fire: 10, url: "https://www.zillow.com/homedetails/40302-Condon-St-Fremont-CA-94538/25035640_zpid/" },
+    { address: "42548 Gage Ct", price: 1198000, beds: 3, baths: 2, sqft: 1240, lot: "5,040 sqft lot", type: "House", days: 3, note: "Listed Dec 2.", url: "https://www.zillow.com/homedetails/42548-Gage-Ct-Fremont-CA-94538/25041541_zpid/" },
+    { address: "Undisclosed address, 94538", price: 199999, beds: null, baths: null, sqft: null, lot: "3,000 sqft", type: "Land", days: 62, note: "Undeveloped raw land, surveyed.", url: "https://www.zillow.com/homedetails/Fremont-CA-94538/444776316_zpid/" },
+  ],
+  "San Mateo": [
+    { address: "221 N Delaware St", price: 1198000, beds: 3, baths: 2, sqft: 1070, lot: "6,038 sqft lot", type: "House", days: 50, note: "Extra-deep lot with two units; built 1907.", schools: { elem: 7, middle: 8, high: 9 }, flood: 6, url: "https://www.zillow.com/homedetails/221-N-Delaware-St-San-Mateo-CA-94401/15522187_zpid/" },
+    { address: "3419 La Selva St", price: 948700, beds: 2, baths: 2, sqft: 1190, lot: "1,612 sqft lot", type: "House", days: 70, note: "Listing page shows a $555/mo HOA; attached unit, confirmed single-family on Zillow. Cut $49,300 on Dec 4 to $948,700.", url: "https://www.zillow.com/homedetails/3419-La-Selva-St-San-Mateo-CA-94403/15541037_zpid/" },
+    { address: "927 Shoreline Dr", price: 1099000, beds: 3, baths: 2, sqft: 1570, lot: "", type: "Condo", days: 49, note: "Price cut $48,000 on Nov 4; cut $51,000 on Nov 19.", url: "https://www.zillow.com/homedetails/927-Shoreline-Dr-San-Mateo-CA-94404/15630107_zpid/" },
+    { address: "0 Parrott Dr", price: 699000, beds: null, baths: null, sqft: null, lot: "0.92 acres", type: "Land", days: 287, note: "Residential lot, zoned R1-A. The only San Mateo lot under the cap.", url: "https://www.zillow.com/homedetails/0-Parrott-Dr-San-Mateo-CA-94402/460029256_zpid/" },
+  ],
+  "Redwood City": [
+    { address: "424 5th Ave", price: 875000, beds: 2, baths: 1, sqft: 1000, lot: "2,999 sqft lot", type: "House", days: 92, note: "Price cut $25,000 on Nov 14.", url: "https://www.zillow.com/homedetails/424-5th-Ave-Redwood-City-CA-94063/15578984_zpid/" },
+    { address: "3091 Glendale Ave", price: 998000, beds: 2, baths: 1, sqft: 700, lot: "5,999 sqft lot", type: "House", days: 42, note: "Price cut $301,000 on Nov 16, from about $1,299,000.", url: "https://www.zillow.com/homedetails/3091-Glendale-Ave-Redwood-City-CA-94063/15579995_zpid/" },
+    { address: "108 Bonita Ave", price: 1188000, beds: 2, baths: 1, sqft: 990, lot: "5,480 sqft lot", type: "House", days: 57, note: "Price cut $112,000 on Nov 18.", url: "https://www.zillow.com/homedetails/108-Bonita-Ave-Redwood-City-CA-94061/15576633_zpid/" },
+    { address: "1924 Middlefield Rd", price: 898000, beds: 3, baths: 1, sqft: 1260, lot: "4,356 sqft lot", type: "House", days: 2, note: "Listed Dec 3.", url: "https://www.zillow.com/homedetails/1924-Middlefield-Rd-Redwood-City-CA-94063/15566546_zpid/" },
+    { address: "62 Murray Ct", price: 1099950, beds: 2, baths: 2, sqft: 1030, lot: "6,172 sqft lot", type: "House", days: 0, note: "Listed Dec 4.", url: "https://www.zillow.com/homedetails/62-Murray-Ct-Redwood-City-CA-94061/15576554_zpid/" },
+    { address: "2 Laurel Way", price: 520000, beds: null, baths: null, sqft: null, lot: "8,633 sqft", type: "Land", days: 18, note: "Emerald Lake Hills lot, marketed as build-your-dream-home.", url: "https://www.zillow.com/homedetails/2-Laurel-Way-Redwood-City-CA-94062/466189081_zpid/" },
+    { address: "Undisclosed address (Lot 80), 94062", price: 545000, beds: null, baths: null, sqft: null, lot: "9,100 sqft", type: "Land", days: 18, note: "Quiet cul-de-sac lot; price cut $304,000 on Nov 7.", url: "https://www.zillow.com/homedetails/Redwood-City-CA-94062/466189082_zpid/" },
+  ],
+  "Menlo Park": [
+    { address: "358 Ivy Dr", price: 1200000, beds: 3, baths: 2, sqft: 1200, lot: "5,749 sqft lot", type: "House", days: 2, note: "Listed Dec 3; at the $1.2M cap.", url: "https://www.zillow.com/homedetails/358-Ivy-Dr-Menlo-Park-CA-94025/15569428_zpid/" },
+    { address: "549 6th Ave", price: 860000, beds: 2, baths: 1, sqft: 760, lot: "2,999 sqft lot", type: "House", days: 59, note: "Listed Oct 7 at $925,000; cut $65,000 on Nov 11 to $860,000.", url: "https://www.zillow.com/homedetails/549-6th-Ave-Menlo-Park-CA-94025/15578874_zpid/" },
+  ],
+  "Castro Valley": [
+    { address: "2375 Vegas Ave", price: 828000, beds: 3, baths: 1, sqft: 1031, lot: "5,865 sqft lot", type: "House", days: 4, note: "Listed Nov 14.", url: "https://www.zillow.com/homedetails/2375-Vegas-Ave-Castro-Valley-CA-94546/24963451_zpid/" },
+    { address: "18662 Stanton Ave", price: 899000, beds: 3, baths: 2, sqft: 1014, lot: "7,503 sqft lot", type: "House", days: 6, note: "Listed Nov 12.", url: "https://www.zillow.com/homedetails/18662-Stanton-Ave-Castro-Valley-CA-94546/24906144_zpid/" },
+    { address: "3443 Middleton Ave", price: 879000, beds: 3, baths: 1, sqft: 1106, lot: "6,250 sqft lot", type: "House", days: 7, note: "", url: "https://www.zillow.com/homedetails/3443-Middleton-Ave-Castro-Valley-CA-94546/24911906_zpid/" },
+    { address: "4848 Mancini Dr", price: 975000, beds: 3, baths: 2, sqft: 1311, lot: "5,762 sqft lot", type: "House", days: 11, note: "", url: "https://www.zillow.com/homedetails/4848-Mancini-Dr-Castro-Valley-CA-94546/24909933_zpid/" },
+    { address: "20114 Normandy Ct", price: 850000, beds: 2, baths: 2, sqft: 1194, lot: "4,680 sqft lot", type: "House", days: null, note: "Listed Nov 16; days on Zillow not shown.", url: "https://www.zillow.com/homedetails/20114-Normandy-Ct-Castro-Valley-CA-94546/24908121_zpid/" },
+    { address: "6733 Sunnyslope Ave", price: 425000, beds: null, baths: null, sqft: null, lot: "0.49 acres", type: "Land", days: 87, note: "Fenced, sloped lot in the Sunnyslope Village subdivision.", url: "https://www.zillow.com/homedetails/6733-Sunnyslope-Ave-Castro-Valley-CA-94552/299077212_zpid/" },
+    { address: "21479 Eden Canyon Rd", price: 699800, beds: null, baths: null, sqft: null, lot: "9.81 acres", type: "Land", days: 66, note: "Large canyon parcel with panoramic views.", url: "https://www.zillow.com/homedetails/21479-Eden-Canyon-Rd-Castro-Valley-CA-94552/440132289_zpid/" },
+  ],
+  "Hercules": [
+    { address: "586 Dutch Elm Dr", price: 1160000, beds: 3, baths: 3, sqft: 2394, lot: "5,227 sqft lot", type: "House", days: 154, note: "", url: "https://www.zillow.com/homedetails/586-Dutch-Elm-Dr-Hercules-CA-94547/59399893_zpid/" },
+    { address: "457 Violet Rd", price: 1099000, beds: 4, baths: 3, sqft: 2328, lot: "9,461 sqft lot", type: "House", days: 61, note: "", url: "https://www.zillow.com/homedetails/457-Violet-Rd-Hercules-CA-94547/18503524_zpid/" },
+    { address: "151 Skelly", price: 950000, beds: 4, baths: 3, sqft: 2115, lot: "0.27-acre lot", type: "House", days: 13, note: "", url: "https://www.zillow.com/homedetails/151-Skelly-Hercules-CA-94547/18499308_zpid/" },
+    { address: "1902 Shasta Ln", price: 983000, beds: 4, baths: 4, sqft: 2419, lot: "2,178 sqft lot", type: "House", days: 77, note: "Price cut $15,000 on Oct 6.", url: "https://www.zillow.com/homedetails/1902-Shasta-Ln-Hercules-CA-94547/241643169_zpid/" },
+    { address: "301 Violet Rd", price: 849000, beds: 4, baths: 3, sqft: 2326, lot: "8,000 sqft lot", type: "House", days: 8, note: "Listed Nov 10; offers due noon Nov 17.", url: "https://www.zillow.com/homedetails/301-Violet-Rd-Hercules-CA-94547/18503296_zpid/" },
+  ],
+  "Dublin": [
+    { address: "7597 Canterbury Ln", price: 1175000, beds: 3, baths: 2, sqft: 1544, lot: "7,405 sqft lot", type: "House", days: 43, note: "", url: "https://www.zillow.com/homedetails/7597-Canterbury-Ln-Dublin-CA-94568/25063737_zpid/" },
+    { address: "6933 Cedar Ln", price: 1164999, beds: 3, baths: 2, sqft: 1592, lot: "5,399 sqft lot", type: "House", days: 41, note: "Price cut $84,001 on Oct 20.", url: "https://www.zillow.com/homedetails/6933-Cedar-Ln-Dublin-CA-94568/25065581_zpid/" },
+    { address: "6963 Portage Rd", price: 1149000, beds: 4, baths: 2, sqft: 1592, lot: "6,012 sqft lot", type: "House", days: 28, note: "", url: "https://www.zillow.com/homedetails/6963-Portage-Rd-Dublin-CA-94568/25065768_zpid/" },
+    { address: "6830 Amador Valley Blvd", price: 999998, beds: 3, baths: 2, sqft: 1276, lot: "5,265 sqft lot", type: "House", days: 5, note: "Listed Nov 13.", url: "https://www.zillow.com/homedetails/6830-Amador-Valley-Blvd-Dublin-CA-94568/25065334_zpid/" },
+    { address: "8398 Cypress Ct", price: 1068000, beds: 4, baths: 2, sqft: 1440, lot: "5,013 sqft lot", type: "House", days: 12, note: "Listed Nov 6.", url: "https://www.zillow.com/homedetails/8398-Cypress-Ct-Dublin-CA-94568/25069583_zpid/" },
+  ],
+  "Martinez": [
+    { address: "2214 Pacheco Blvd", price: 658500, beds: 3, baths: 2, sqft: 1316, lot: "3,920 sqft lot", type: "House", days: 10, note: "Price cut $1,400 on Nov 6.", url: "https://www.zillow.com/homedetails/2214-Pacheco-Blvd-Martinez-CA-94553/18490327_zpid/" },
+    { address: "100 Silva Ct", price: 975000, beds: 4, baths: 3, sqft: 2526, lot: "8,712 sqft lot", type: "House", days: 2, note: "Listed Nov 14.", url: "https://www.zillow.com/homedetails/100-Silva-Ct-Martinez-CA-94553/89029427_zpid/" },
+    { address: "1040 Veale Ave", price: 650000, beds: 2, baths: 1, sqft: 1066, lot: "4,791 sqft lot", type: "House", days: 3, note: "Listed Nov 13.", url: "https://www.zillow.com/homedetails/1040-Veale-Ave-Martinez-CA-94553/18491499_zpid/" },
+    { address: "132 Sundance Pl", price: 799000, beds: 4, baths: 3, sqft: 1667, lot: "3,049 sqft lot", type: "House", days: 3, note: "Listed Nov 13.", url: "https://www.zillow.com/homedetails/132-Sundance-Pl-Martinez-CA-94553/54627142_zpid/" },
+    { address: "80 Gilrix Dr", price: 879000, beds: 3, baths: 3, sqft: 1905, lot: "0.26-acre lot", type: "House", days: 10, note: "Price cut $20,000 on Nov 6.", url: "https://www.zillow.com/homedetails/80-Gilrix-Dr-Martinez-CA-94553/18492487_zpid/" },
+    { address: "0 Palm Ave", price: 275000, beds: null, baths: null, sqft: null, lot: "2.66 acres", type: "Land", days: 9, note: "", url: "https://www.zillow.com/homedetails/0-Palm-Ave-Martinez-CA-94553/446403003_zpid/" },
+    { address: "Warren St", price: 100000, beds: null, baths: null, sqft: null, lot: "7,873 sqft", type: "Land", days: 90, note: "", url: "https://www.zillow.com/homedetails/Warren-St-Martinez-CA-94553/249602261_zpid/" },
+  ],
+  "Petaluma": [
+    { address: "128 Burlington Dr", price: 635000, beds: 3, baths: 2, sqft: 1400, lot: "6,298 sqft lot", type: "House", days: 52, note: "Price cut $15,000 on Oct 26.", url: "https://www.zillow.com/homedetails/128-Burlington-Dr-Petaluma-CA-94952/15752344_zpid/" },
+    { address: "2032 Easton Dr", price: 678000, beds: 3, baths: 3, sqft: 1232, lot: "1,838 sqft lot", type: "House", days: 100, note: "Price cut $21,000 on Oct 15.", url: "https://www.zillow.com/homedetails/2032-Easton-Dr-Petaluma-CA-94952/54787487_zpid/" },
+    { address: "1904 Pico St", price: 1050000, beds: 4, baths: 3, sqft: 2661, lot: "3,571 sqft lot", type: "House", days: 2, note: "Listed Nov 14.", url: "https://www.zillow.com/homedetails/1904-Pico-St-Petaluma-CA-94952/337915333_zpid/" },
+    { address: "1818 Hartman Ln", price: 865000, beds: 3, baths: 2, sqft: 1508, lot: "5,401 sqft lot", type: "House", days: 2, note: "Listed Nov 14.", url: "https://www.zillow.com/homedetails/1818-Hartman-Ln-Petaluma-CA-94954/15836482_zpid/" },
+    { address: "612 English St", price: 999000, beds: 2, baths: 1, sqft: 1165, lot: "5,549 sqft lot", type: "House", days: 6, note: "Listed Nov 10.", url: "https://www.zillow.com/homedetails/612-English-St-Petaluma-CA-94952/15753715_zpid/" },
+    { address: "1170 I St", price: 500000, beds: null, baths: null, sqft: null, lot: "0.56 acres", type: "Land", days: 19, note: "", url: "https://www.zillow.com/homedetails/1170-I-St-Petaluma-CA-94952/96058853_zpid/" },
+    { address: "4663 Hillsborough Dr", price: 775000, beds: null, baths: null, sqft: null, lot: "15.34 acres", type: "Land", days: 53, note: "", url: "https://www.zillow.com/homedetails/4663-Hillsborough-Dr-Petaluma-CA-94954/300264816_zpid/" },
+  ],
+  "Newark": [
+    { address: "8220 Juniper Ave", price: 998000, beds: 3, baths: 2, sqft: 1080, lot: "6,359 sqft lot", type: "House", days: null, note: "Days on Zillow not shown on Nov 16 check; still active.", url: "https://www.zillow.com/homedetails/8220-Juniper-Ave-Newark-CA-94560/24921666_zpid/" },
+    { address: "6649 Mayhews Landing Rd", price: 1158000, beds: 2, baths: 2, sqft: 1167, lot: "8,712 sqft lot", type: "House", days: 8, note: "", url: "https://www.zillow.com/homedetails/6649-Mayhews-Landing-Rd-Newark-CA-94560/24923680_zpid/" },
+    { address: "7880 Hazelnut Dr", price: 1169999, beds: 3, baths: 2, sqft: 1346, lot: "6,386 sqft lot", type: "House", days: 13, note: "Price cut $30,001 on Nov 5.", url: "https://www.zillow.com/homedetails/7880-Hazelnut-Dr-Newark-CA-94560/24922729_zpid/" },
+    { address: "6435 Normandy Dr", price: 1099000, beds: 4, baths: 3, sqft: 2031, lot: "6,100 sqft lot", type: "House", days: 14, note: "Relisted Nov 3 at $1,099,000, down from $1,198,000 in May.", url: "https://www.zillow.com/homedetails/6435-Normandy-Dr-Newark-CA-94560/24924479_zpid/" },
+    { address: "35564 Biscay Pl", price: 1199000, beds: 4, baths: 2, sqft: 1450, lot: "7,392 sqft lot", type: "House", days: 29, note: "Listed Nov 16.", url: "https://www.zillow.com/homedetails/35564-Biscay-Pl-Newark-CA-94560/24924214_zpid/" },
+  ],
+};
+
+// Houses Declan ruled out on a visit or on the record. They are still
+// for sale, but they must NOT be re-added to ZILLOW_PICKS and must NOT
+// appear in the daily digest top 5. The daily refresh must check this
+// list before adding any candidate. Jamestown is listed here even
+// though it was never in ZILLOW_PICKS, so the refresh does not add it.
+export const RULED_OUT_PICKS = [
+  { address: "36846 Niles Blvd", place: "Fremont", price: 1050000, reason: "Declan Dec 1: concrete slab next to the railroad track; rules it out for garden/DIY and adds rail noise. Do not recommend.", url: "https://www.zillow.com/homedetails/36846-Niles-Blvd-Fremont-CA-94536/25016491_zpid/" },
+  { address: "37275 Dondero Way", place: "Fremont", price: 999888, reason: "Declan Dec 1: in a dangerous part of the neighborhood. Centerville is one of the five higher-crime Fremont neighborhoods (violent index 38 vs 29 citywide).", url: "https://www.zillow.com/homedetails/37275-Dondero-Way-Fremont-CA-94536/25006016_zpid/" },
+  { address: "3864 Jamestown Rd", place: "Fremont", price: 1149000, reason: "FEMA Zone AE flood (only shortlist house in an SFHA, mandatory flood insurance) and Irvington is one of the five higher-crime Fremont neighborhoods (violent index 42 vs 29 citywide; property crime B-, car break-ins). Declan Dec 1 confirmed it is a higher-crime area for Fremont.", url: "https://www.zillow.com/homedetails/3864-Jamestown-Rd-Fremont-CA-94538/25041104_zpid/" },
+];
+
+// Dashboard place names that are neighbourhoods of a Zillow search city.
+export const PLACE_ALIASES = { "Contra Costa Centre": "Walnut Creek" };
+
+export const PICKS_NOTE =
+  "Pulled from live Zillow searches on Nov 7, 2026 with a $1.2M cap; every " +
+  "pick was opened on its Zillow page and confirmed for sale at this price " +
+  "that evening. Hercules, Dublin, Martinez and Petaluma picks were added " +
+  "the same way on Nov 9. Newark, Castro Valley, San Mateo and Fremont " +
+  "picks were refreshed the same way on Nov 10. Walnut Creek, San Jose, " +
+  "Dublin and Hercules picks were refreshed the same way on Nov 11. San " +
+  "Bruno, Redwood City, Martinez and Petaluma picks were refreshed the " +
+  "same way on Nov 12. Milpitas, Newark, Castro Valley and San Mateo " +
+  "picks were refreshed the same way on Nov 13. Walnut Creek, San Jose, " +
+  "Dublin and Hercules picks were refreshed the same way on Nov 14. San " +
+  "Bruno, Redwood City, Martinez and Petaluma picks were refreshed the " +
+  "same way on Nov 15. Fremont, Castro Valley, San Mateo and Newark " +
+  "picks were refreshed the same way on Nov 16. Milpitas, Dublin, San " +
+  "Jose and Hercules picks were refreshed the same way on Nov 17; 1306 " +
+  "Mount Shasta Ave, Milpitas went under contract and 650 Turquoise Dr, " +
+  "Hercules went pending, both dropped, and 2440 Poplar Dr, San Jose " +
+  "cut $80,000 on Nov 16. San Bruno, Redwood City, Fremont and San " +
+  "Mateo picks were refreshed the same way on Nov 18; 264 Santa Inez " +
+  "Ave, San Bruno and 327 Center St and 344 E St, Redwood City went " +
+  "pending, 1094 Montgomery Ave, San Bruno went off market, and 37062 " +
+  "Dutra Way, Fremont went under contract, all dropped; 3091 Glendale " +
+  "Ave, Redwood City, 40468 Blanchard St and 4411 Millard Ave, Fremont " +
+  "are new. San Jose, San Mateo, Redwood City and San Bruno picks were " +
+  "refreshed the same way on Nov 19; nothing on file went pending or " +
+  "off market and no on-file price changed. New: 1771 Ocala Ave, 422 " +
+  "Atlanta Ave, 1801 Seaview Dr, 782 N 15th St, 677 Elm St and 909 Vine " +
+  "St, San Jose; 2634 Hosmer St, San Mateo; 108 Bonita Ave, Redwood " +
+  "City (cut $112,000 on Nov 18). Listings change fast, so each address links straight to " +
+  "the live Zillow listing. Each home also carries its own Home score: " +
+  "50% the score of the tract the home actually sits in, 50% the home " +
+  "itself (price vs the tract's typical value, fit, and freshness). " +
+  "Expand a listing to see its breakdown. The property-type filter " +
+  "applies to these picks; the ranking itself scores whole " +
+  "neighborhoods across all types.";
