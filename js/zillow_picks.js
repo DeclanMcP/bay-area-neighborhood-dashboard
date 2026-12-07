@@ -428,9 +428,10 @@
 // and 1137 Hanover St (52.1), Daly City.
 // San Mateo, Redwood City, Menlo Park and South San Francisco picks were
 // refreshed the same way on 2026-12-07 (morning PT); nothing on file went
-// pending or off market and no on-file price changed. New: 323 Buckeye St,
-// Redwood City, listed Dec 6 ($1,088,888, 68.7, below the top 5; date on
-// market field shows Dec 5). South San Francisco searched for the first
+// pending or off market and no on-file price changed. Surfaced: 323
+// Buckeye St, Redwood City, MLS original on-market date Dec 5
+// ($1,088,888, 68.7, below the top 5; Zillow showed 1 day on Dec 7).
+// South San Francisco searched for the first
 // time: 7 disclosed single-family houses under the cap verified on
 // homedetails, none listed since Dec 6, top 5 kept (27 Duval Dr 70.7
 // highest); one more search result never rendered a card and could not be
@@ -509,7 +510,7 @@ export const ZILLOW_PICKS = {
     { address: "108 Bonita Ave", price: 1188000, beds: 2, baths: 1, sqft: 990, lot: "5,480 sqft lot", type: "House", days: 59, note: "Price cut $112,000 on Nov 18.", url: "https://www.zillow.com/homedetails/108-Bonita-Ave-Redwood-City-CA-94061/15576633_zpid/" },
     { address: "1924 Middlefield Rd", price: 898000, beds: 3, baths: 1, sqft: 1260, lot: "4,356 sqft lot", type: "House", days: 4, note: "Listed Dec 3.", url: "https://www.zillow.com/homedetails/1924-Middlefield-Rd-Redwood-City-CA-94063/15566546_zpid/" },
     { address: "62 Murray Ct", price: 1099950, beds: 2, baths: 2, sqft: 1030, lot: "6,172 sqft lot", type: "House", days: 2, note: "Listed Dec 4.", url: "https://www.zillow.com/homedetails/62-Murray-Ct-Redwood-City-CA-94061/15576554_zpid/" },
-    { address: "323 Buckeye St", price: 1088888, beds: 2, baths: 1, sqft: 990, lot: "4,845 sqft lot", type: "House", days: 1, note: "Listed Dec 6.", url: "https://www.zillow.com/homedetails/323-Buckeye-St-Redwood-City-CA-94063/15565972_zpid/" },
+    { address: "323 Buckeye St", price: 1088888, beds: 2, baths: 1, sqft: 990, lot: "4,845 sqft lot", type: "House", days: 1, note: "MLS date Dec 5; Zillow showed 1 day on Dec 7.", url: "https://www.zillow.com/homedetails/323-Buckeye-St-Redwood-City-CA-94063/15565972_zpid/" },
     { address: "2 Laurel Way", price: 520000, beds: null, baths: null, sqft: null, lot: "8,633 sqft", type: "Land", days: 20, note: "Emerald Lake Hills lot, marketed as build-your-dream-home.", url: "https://www.zillow.com/homedetails/2-Laurel-Way-Redwood-City-CA-94062/466189081_zpid/" },
     { address: "Undisclosed address (Lot 80), 94062", price: 545000, beds: null, baths: null, sqft: null, lot: "9,100 sqft", type: "Land", days: 20, note: "Quiet cul-de-sac lot; price cut $304,000 on Nov 7.", url: "https://www.zillow.com/homedetails/Redwood-City-CA-94062/466189082_zpid/" },
   ],
