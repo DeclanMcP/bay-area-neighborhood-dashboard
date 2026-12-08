@@ -456,9 +456,10 @@
 // the top 5 and reported in the digest even though not kept in the
 // file. Brisbane searched for the first time: 1 single-family house
 // under the cap, 460 San Bruno Ave ($1,180,000, listed Jul 9, 57.9),
-// kept. 1601 Singletree Way, San Jose (listed Oct 7, $875,000, 69.1)
-// enters the San Jose top 5; 3762 Brigadoon Way (68.9) drops out of
-// it, still for sale. Also checked on homedetails and left out: the
+// kept. 1601 Singletree Way, San Jose (listed Oct 7, $875,000) was
+// checked and left out: it is a condominium-ownership townhouse with
+// $550/mo HOA, not a single-family house. 3762 Brigadoon Way (68.9)
+// stays in the San Jose top 5. Also checked on homedetails and left out: the
 // undisclosed San Jose 95127 house ($799,000, listed Dec 6, no street
 // address disclosed, so it cannot be tract-matched or scored); the
 // undisclosed San Jose 95126 house ($978,888); 325 E Saint John St,
@@ -473,7 +474,7 @@
 // $1M and listed before Dec 5 were not opened), San Bruno 4, Brisbane 1.
 // Dropped from the file (still for sale, below the top 5): 32993 Lake
 // Bluestone St (69.5), 33181 Lake Lanier Pl (66.8) and 33866 Gannet Ter
-// (64.7), Fremont; 3762 Brigadoon Way (68.9), 57 N 34th St (68.8), 106
+// (64.7), Fremont; 57 N 34th St (68.8), 106
 // N 31st St (68.1), 1649 Mount Oliveira Dr (67.9), 6034 Admiralty Pl
 // (67.4), 4078 San Ramon Way (67.0), 3989 Ezie St (66.8), 1376 Suffolk
 // Dr (66.5), 1544 June Ave (66.3), 1195 Spiro Dr (66.2), 1771 Ocala Ave
@@ -523,7 +524,7 @@ export const ZILLOW_PICKS = {
     { address: "1476 Ford Ave", price: 999000, beds: 3, baths: 2, sqft: 1344, lot: "5,200 sqft lot", type: "House", days: 5, note: "Listed Dec 2.", url: "https://www.zillow.com/homedetails/1476-Ford-Ave-San-Jose-CA-95110/19684068_zpid/" },
     { address: "7340 Phinney Way", price: 1098000, beds: 4, baths: 2, sqft: 1743, lot: "6,050 sqft lot", type: "House", days: 3, note: "Listed Dec 4.", url: "https://www.zillow.com/homedetails/7340-Phinney-Way-San-Jose-CA-95139/19842383_zpid/" },
     { address: "530 Mekler Ct", price: 948888, beds: 3, baths: 1, sqft: 1053, lot: "6,534 sqft lot", type: "House", days: 4, note: "Listed Dec 4.", url: "https://www.zillow.com/homedetails/530-Mekler-Ct-San-Jose-CA-95111/19738344_zpid/" },
-    { address: "1601 Singletree Way", price: 875000, beds: 2, baths: 3, sqft: 1425, lot: "1,090 sqft lot", type: "House", days: 62, note: "Listed Oct 7.", url: "https://www.zillow.com/homedetails/1601-Singletree-Way-San-Jose-CA-95118/19756498_zpid/" },
+    { address: "3762 Brigadoon Way", price: 1175000, beds: 3, baths: 2, sqft: 1152, lot: "6,600 sqft lot", type: "House", days: 17, note: "Listed Nov 21. Price up $175,000 on Dec 4 to $1,175,000.", schools: { elem: 5, middle: 8, high: 9 }, url: "https://www.zillow.com/homedetails/3762-Brigadoon-Way-San-Jose-CA-95121/19806616_zpid/" },
     { address: "819 Boulder Dr", price: 288000, beds: null, baths: null, sqft: null, lot: "0.47 acres", type: "Land", days: 5, note: "Level residential lot, zoned R1B1, public sewer.", url: "https://www.zillow.com/homedetails/819-Boulder-Dr-San-Jose-CA-95132/153466762_zpid/" },
     { address: "915 E Julian St", price: 550000, beds: null, baths: null, sqft: null, lot: "4,356 sqft", type: "Land", days: 47, note: "Downtown infill lot; price cut $50,000 on Oct 8. Photos show a small existing florist building on the lot.", url: "https://www.zillow.com/homedetails/915-E-Julian-St-San-Jose-CA-95112/448917472_zpid/" },
   ],
