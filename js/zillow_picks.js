@@ -615,13 +615,16 @@
 // Murray Ct, Redwood City (pending, $1,099,950, 9 days); 614
 // Warrington Ave (63.0) backfilled into the Redwood City file. No
 // on-file price changed in the four cities. New: 1332 S King Rd, San
-// Jose, price-history listed Dec 13 ($998,888, 5bd/3ba, 1,516 sqft,
+// Jose, date on market Dec 12, price-history listed Dec 13 ($998,888, 5bd/3ba, 1,516 sqft,
 // 68.3, below the San Jose top 5; reported in the digest even though
 // not kept in the file). Surfaced: 9 Topeka Ave, San Jose ($899,888,
 // 4bd/3ba, 1,724 sqft, 70.5), 1 day on Zillow but price-history
 // listed Dec 11 and date on market Dec 12, so not newly listed since
 // the Dec 13 run; it enters the San Jose top 5 and 106 N 31st St
-// drops out of the file (still for sale, below the top 5). No new
+// drops out of the file (still for sale, below the top 5). Correction
+// Dec 14: 9 Topeka Ave is multi-family (front and back units rented),
+// so it was removed under the single-family-only rule and 106 N 31st
+// St restored. No new
 // listings in Redwood City, Menlo Park or Fremont. 294 Grau Dr,
 // Fremont is still coming soon; 4411 Millard Ave and 40468 Blanchard
 // St, Fremont are still pending; 3216 Bluebird Dr and 1601
@@ -685,7 +688,7 @@ export const ZILLOW_PICKS = {
     { address: "1476 Ford Ave", price: 999000, beds: 3, baths: 2, sqft: 1344, lot: "5,200 sqft lot", type: "House", days: 11, note: "Listed Dec 2.", url: "https://www.zillow.com/homedetails/1476-Ford-Ave-San-Jose-CA-95110/19684068_zpid/" },
     { address: "298 S 31st St", price: 699000, beds: 2, baths: 1, sqft: 789, lot: "5,600 sqft lot", type: "House", days: 3, note: "1 day on Zillow on Dec 12; described as a fixer; no list date shown.", url: "https://www.zillow.com/homedetails/298-S-31st-St-San-Jose-CA-95116/19720298_zpid/" },
     { address: "2959 Erica Ct", price: 1100000, beds: 3, baths: 2, sqft: 1472, lot: "9,100 sqft lot", type: "House", days: 2, note: "16 hours on Zillow on Dec 12 morning; no list date shown.", url: "https://www.zillow.com/homedetails/2959-Erica-Ct-San-Jose-CA-95121/19739708_zpid/" },
-    { address: "9 Topeka Ave", price: 899888, beds: 4, baths: 3, sqft: 1724, lot: "6,500 sqft lot", type: "House", days: 1, note: "1 day on Zillow on Dec 14; price history listed Dec 11, date on market Dec 12.", url: "https://www.zillow.com/homedetails/9-Topeka-Ave-San-Jose-CA-95128/153252074_zpid/" },
+    { address: "106 N 31st St", price: 899999, beds: 3, baths: 2, sqft: 2040, lot: "4,725 sqft lot", type: "House", days: 94, note: "Price cut $50,000 on Nov 14; restored Dec 14 after 9 Topeka Ave was removed as multi-family.", url: "https://www.zillow.com/homedetails/106-N-31st-St-San-Jose-CA-95116/19717642_zpid/" },
     { address: "10250 Ashdale Dr", price: 799000, beds: 3, baths: 2, sqft: 997, lot: "5,940 sqft lot", type: "House", days: 4, note: "Listed Dec 9. Page shows 3bd/2ba; MLS data said 3bd/1ba and the description 2bd/2ba on Dec 10.", url: "https://www.zillow.com/homedetails/10250-Ashdale-Dr-San-Jose-CA-95127/68517881_zpid/" },
     { address: "819 Boulder Dr", price: 288000, beds: null, baths: null, sqft: null, lot: "0.47 acres", type: "Land", days: 11, note: "Level residential lot, zoned R1B1, public sewer.", url: "https://www.zillow.com/homedetails/819-Boulder-Dr-San-Jose-CA-95132/153466762_zpid/" },
     { address: "915 E Julian St", price: 550000, beds: null, baths: null, sqft: null, lot: "4,356 sqft", type: "Land", days: 53, note: "Downtown infill lot; price cut $50,000 on Oct 8. Photos show a small existing florist building on the lot.", url: "https://www.zillow.com/homedetails/915-E-Julian-St-San-Jose-CA-95112/448917472_zpid/" },
