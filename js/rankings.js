@@ -399,7 +399,7 @@ function listingBreakdownHtml(p, s, profile) {
       ? `<p class="bd-note">No area score: this home's tract could not be scored under the ${profile.label} profile (its address could not be tract-matched, or a required dimension is unmeasured there), so the home score is the listing layer alone.</p>` : "",
     s.value === null
       ? `<p class="bd-note">Value for money is not scored for land (no typical-value comparison); the other components re-spread inside the listing layer.</p>` : "",
-    `<p class="bd-note">Home score = ${s.area !== null ? "50% area + 50% listing layer" : "listing layer only"}. The listing layer weights value 20%, fit 30%, assigned schools 20%, natural disaster risk 30% (re-spread when a component is unmeasured). Days on market and price cuts are shown but not scored. A low school rating or a high hazard lowers the score; nothing is gated out of the ranking. Interior condition, foundation health, HOA and taxes are not scored - the data does not carry them.</p>`,
+    `<p class="bd-note">Home score = ${s.area !== null ? "50% area + 50% listing layer" : "listing layer only"}. The listing layer weights value 20%, fit 30%, assigned schools 20%, natural disaster risk 30% (re-spread when a component is unmeasured). Days on market and price cuts are shown but not scored. Hard limit: no assigned GreatSchools rating may be below 5/10; a house that fails is excluded however good its score, and a house whose assigned ratings are not all checked yet is unverified, not passed. Interior condition, foundation health, HOA and taxes are not scored - the data does not carry them.</p>`,
   ].join("");
   return `<details class="pick-breakdown"><summary>Home score breakdown</summary>` +
     `<table class="bd-table"><thead><tr><th>Component</th><th>Score</th>` +
@@ -454,7 +454,9 @@ function renderPicks(scorer, profile, profileKey, featureByTract, type = "all") 
       const s = scoreListing(p, entry, feature?.properties ?? null, profileKey, profile.weights.schools ?? null);
       s.areaInBand = tract ? rankedTracts.has(tract) : false;
       return { p, s };
-    }).sort((a, b) => b.s.home - a.s.home);
+    }).sort((a, b) =>
+      (a.s.schoolGate.status === "fail") - (b.s.schoolGate.status === "fail") ||
+      b.s.home - a.s.home);
     return head + scored.map(({ p, s }) => {
       const spec = [
         p.type,
@@ -464,7 +466,11 @@ function renderPicks(scorer, profile, profileKey, featureByTract, type = "all") 
         p.lot || null,
         p.days != null ? `${p.days} days on Zillow` : null,
       ].filter(Boolean).join(" · ");
-      const badge = s.area === null ? ` <span class="rank-badge">area not scored</span>` : "";
+      const badge = (s.area === null ? ` <span class="rank-badge">area not scored</span>` : "") +
+        (s.schoolGate.status === "fail"
+          ? ` <span class="rank-badge">excluded: assigned school below 5/10</span>`
+          : s.schoolGate.status === "unverified"
+            ? ` <span class="rank-badge">assigned schools unverified</span>` : "");
       return `<div class="pick-row">` +
         `<a class="pick-addr" href="${p.url}" target="_blank" rel="noopener">${p.address} ↗</a>` +
         `<span class="pick-price">${usd(p.price)}</span>` +

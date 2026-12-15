@@ -20,9 +20,14 @@
 //     leverage, and a price cut is already captured by the lower
 //     price in the value component, so rewarding either double-counts
 //     cheapness and favours fixer-uppers.
-//     Nothing is gated out of the ranking: a bad school rating or a
-//     high flood factor lowers the score, it does not hide the house
-//     (Declan, 2026-11-29).
+//     One hard limit (Declan, 2026-12-15, superseding 2026-11-29):
+//     no assigned GreatSchools rating (elementary, middle or high)
+//     may be below 5/10. A house with a known rating below 5 is
+//     excluded from the ranking, however good its score. A house
+//     whose assigned ratings have not been checked yet is unverified,
+//     not passed: it can rank provisionally, but it has not cleared
+//     the limit until all three ratings are on file and at least 5.
+//     Everything else still only lowers the score.
 //
 // What is deliberately NOT scored: interior condition, photos, HOA,
 // taxes, exact school attendance boundaries. The data does not carry
@@ -150,6 +155,17 @@ function freshScore(pick) {
 // Assigned-school composite (GreatSchools 1-10), elementary weighted
 // most for a young family. Re-spreads over the ratings that are known;
 // returns null when no assigned rating is on file.
+// Hard GreatSchools floor: every assigned rating must be at least 5.
+export function schoolGate(pick) {
+  const s = pick.schools ?? {};
+  const ratings = { elem: s.elem, middle: s.middle, high: s.high };
+  const known = Object.values(ratings).filter((v) => typeof v === "number");
+  const min = known.length ? Math.min(...known) : null;
+  const status = min !== null && min < 5 ? "fail"
+    : known.length === 3 ? "pass" : "unverified";
+  return { status, min, ratings };
+}
+
 export function assignedSchoolScore(pick) {
   const s = pick.schools;
   if (!s) return null;
@@ -259,6 +275,7 @@ export function scoreListing(pick, tractEntry, tractProps, profileKey = "young_f
     home, area, layer, layerWeights,
     areaAdjusted,
     assignedSchools: assigned,
+    schoolGate: schoolGate(pick),
     schoolsComponent: schools,
     schoolsProxy,
     hazard,
