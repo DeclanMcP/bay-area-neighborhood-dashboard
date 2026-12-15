@@ -675,6 +675,10 @@
 // Dr (60.7), 456 Abbot Ave (58.9), 131 Oliver St (57.9), 369 Northaven
 // Dr (57.8) and 1137 Hanover St (52.6), Daly City, all checked on
 // homedetails Dec 15.
+// Correction Dec 15: 4928 Cody Ct, Fremont went pending Dec 11 and
+// came back on the market Dec 14 at the same $1,200,000 list price
+// (bridgeMLS/CRMLS status history). The Dec 14 Fremont refresh missed
+// the status change; Cody Ct is restored to the Fremont file Dec 15.
 // Prices and availability
 // change; every address links to the live listing so it can be re-checked
 // in one click. Refresh by re-running the same Zillow searches, not from
@@ -717,9 +721,10 @@ export const ZILLOW_PICKS = {
   ],
   "Fremont": [
     { address: "4455 San Juan Ave", price: 1100000, beds: 3, baths: 2, sqft: 1573, lot: "7,377 sqft lot", type: "House", days: 5, note: "Listed Dec 10.", url: "https://www.zillow.com/homedetails/4455-San-Juan-Ave-Fremont-CA-94536/25005132_zpid/" },
+    { address: "4928 Cody Ct", price: 1200000, beds: 3, baths: 2, sqft: 1078, lot: "6,000 sqft lot", type: "House", days: 20, note: "Listed Nov 25; pending Dec 11; back on market Dec 14 at the same price; deep dive Dec 1.", schools: { elem: 7, middle: 8, high: 7 }, url: "https://www.zillow.com/homedetails/4928-Cody-Ct-Fremont-CA-94538/25043993_zpid/" },
     { address: "32993 Lake Bluestone St", price: 888000, beds: 2, baths: 2, sqft: 960, lot: "3,120 sqft lot", type: "House", days: 25, note: "Listed Nov 20; backfilled Dec 13 after Blanchard St went pending Dec 12.", url: "https://www.zillow.com/homedetails/32993-Lake-Bluestone-St-Fremont-CA-94555/25048464_zpid/" },
     { address: "37902 Vallejo St", price: 1099950, beds: 3, baths: 3, sqft: 1236, lot: "4,034 sqft lot", type: "House", days: 33, note: "Listed Nov 12 at $1,199,950; cut $100,000 on Dec 1 to $1,099,950.", url: "https://www.zillow.com/homedetails/37902-Vallejo-St-Fremont-CA-94536/25020031_zpid/" },
-    { address: "40302 Condon St", price: 1035000, beds: 3, baths: 1, sqft: 950, lot: "5,300 sqft lot", type: "House", days: 54, note: "Listed Oct 22 (relisted from $1,050,000 Sep 4); packet reviewed Dec 1.", schools: {"elem":9,"middle":8,"high":7}, flood: 1, fire: 10, url: "https://www.zillow.com/homedetails/40302-Condon-St-Fremont-CA-94538/25035640_zpid/" },
+    { address: "40302 Condon St", price: 1035000, beds: 3, baths: 1, sqft: 950, lot: "5,300 sqft lot", type: "House", days: 54, note: "Listed Oct 22 (relisted from $1,050,000 Sep 4); packet reviewed Dec 1.", schools: {"elem":9,"middle":8,"high":7}, flood: 1, fire: 1, url: "https://www.zillow.com/homedetails/40302-Condon-St-Fremont-CA-94538/25035640_zpid/" },
     { address: "38053 Canyon Heights Dr", price: 999000, beds: 3, baths: 2, sqft: 922, lot: "6,000 sqft lot", type: "House", days: 63, note: "Listed Oct 13; opening $900k, ceiling $925k, price-only.", url: "https://www.zillow.com/homedetails/38053-Canyon-Heights-Dr-Fremont-CA-94536/25018567_zpid/" },
     { address: "Undisclosed address, 94538", price: 199999, beds: null, baths: null, sqft: null, lot: "3,000 sqft", type: "Land", days: 70, note: "Undeveloped raw land, surveyed.", url: "https://www.zillow.com/homedetails/Fremont-CA-94538/444776316_zpid/" },
   ],

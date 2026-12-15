@@ -16,10 +16,13 @@
 // cover at least 70% of the profile's total weight.
 //
 // Profile defaults (weights sum to 100 within each profile):
-//   Young family: schools and safety dominate; affordability and price
-//   performance next; families nearby, walkability, quiet, clean air and
-//   a younger age profile count a little. The $500k-$1.35M band is the
-//   original "young family with $500k saved" framing.
+//   Young family (revised 2026-12-15 at Declan's direction): commute,
+//     schools, disaster safety, walkability, clean air, safety and
+//     quiet lead; affordability, families nearby and price performance
+//     count less. Air quality includes diesel PM and quiet uses
+//     transport-noise dB, so a tract next to a highway is penalised on
+//     both. The $500k-$1.35M band is the original "young family with
+//     $500k saved" framing.
 //   Retirees: safety, quiet, low disaster risk, walkability, clean air
 //   and water; schools and price momentum do not matter.
 //   First-time buyer: affordability dominates, then price performance,
@@ -31,7 +34,7 @@ import { FORMATTERS } from "./dimensions.js";
 import { median } from "./data.js";
 import { ZILLOW_PICKS, PLACE_ALIASES, PICKS_NOTE } from "./zillow_picks.js";
 import { PICK_TRACTS } from "./pick_tracts.js";
-import { scoreListing, zpidOf } from "./listing_score.js";
+import { scoreListing, tractDisasterSafety, zpidOf } from "./listing_score.js";
 
 const usd = FORMATTERS.usd;
 
@@ -113,13 +116,16 @@ const DIMS = {
   },
   quiet: {
     label: "Quiet (low traffic noise)", short: "quiet", invert: true,
-    measure: (p) => p.noise_share55,
-    inputs: (p) => `${Math.round(p.noise_share55 * 100)}% of the tract's area is ≥55 dBA (transport noise, BTS 2020)`,
+    measure: (p) => p.noise_db,
+    inputs: (p) => `transport noise ${p.noise_db} dB tract average · ${Math.round(p.noise_share55 * 100)}% of the tract's area is ≥55 dBA (BTS 2020)`,
   },
   air: {
     label: "Air quality", short: "air quality", invert: true,
-    measure: (p) => p.air_pollution,
-    inputs: (p) => `PM2.5 ${p.pm25} µg/m³ · air composite ${Math.round(p.air_pollution)}th statewide percentile (lower is cleaner)`,
+    // Half CalEnviroScreen air composite, half diesel PM percentile:
+    // diesel is the highway-proximity signal.
+    measure: (p) => (typeof p.air_pollution === "number" && typeof p.diesel_pctile === "number")
+      ? 0.5 * p.air_pollution + 0.5 * p.diesel_pctile : null,
+    inputs: (p) => `PM2.5 ${p.pm25} µg/m³ · air composite ${Math.round(p.air_pollution)}th statewide percentile · diesel PM ${Math.round(p.diesel_pctile)}th percentile (lower is cleaner)`,
   },
   water: {
     label: "Water quality", short: "water quality", invert: true,
@@ -127,9 +133,23 @@ const DIMS = {
     inputs: (p) => `drinking-water ${Math.round(p.water_pctile)}th statewide percentile (lower is cleaner)`,
   },
   disaster: {
-    label: "Disaster safety", short: "disaster safety", invert: true,
-    measure: (p) => p.risk_score,
-    inputs: (p) => `FEMA overall risk score ${p.risk_score} of 100 (lower is safer)`,
+    label: "Disaster safety", short: "disaster safety",
+    // Direct 0-100 safety score (not a percentile): FEMA NRI hazard
+    // percentiles plus CGS liquefaction-zone tract share, worst
+    // hazard dominating. See tractDisasterSafety in listing_score.js.
+    scorer: () => (f) => tractDisasterSafety(f.properties),
+    inputs: (p) => {
+      const pct = (v) => typeof v === "number" ? `${Math.round(v)}th pctile` : "n/a";
+      const liq = typeof p.liquefaction_share === "number"
+        ? `${Math.round(p.liquefaction_share * 100)}% of tract in a CGS liquefaction zone` +
+          (p.shz_unevaluated_share > 0.01
+            ? ` · ${Math.round(p.shz_unevaluated_share * 100)}% unevaluated` : "")
+        : "liquefaction share n/a";
+      return `${liq} · earthquake ${pct(p.risk_eq)} · flood ${pct(p.risk_flood)} · ` +
+        `wildfire ${pct(p.risk_fire)} · landslide ${pct(p.risk_landslide)}` +
+        (typeof p.risk_tsunami === "number" ? ` · tsunami ${pct(p.risk_tsunami)}` : "") +
+        ` (FEMA NRI, Bay Area percentiles; higher is riskier)`;
+    },
   },
   families: {
     label: "Families nearby", short: "families nearby",
@@ -173,13 +193,13 @@ const DIMS = {
 export const PROFILES = {
   young_family: {
     label: "Young family",
-    blurb: "Young family with $500k saved. Schools and safety lead; " +
-      "affordability and price performance next; families nearby, " +
-      "walkability, quiet streets, clean air and a younger age mix count " +
-      "for a little. Schools and price performance are required.",
+    blurb: "Young family with $500k saved. Commute, schools, disaster " +
+      "safety, walkability, clean air, safety and quiet lead; " +
+      "affordability, families nearby and price performance count less. " +
+      "Schools and price performance are required.",
     gates: { minPop: 500, minValue: 500_000, maxValue: 1_350_000 },
     require: ["schools", "pricePerf"],
-    weights: { schools: 27, safety: 16, afford: 12, pricePerf: 10, commute: 12, families: 7, walk: 5, quiet: 4, air: 4, younger: 3 },
+    weights: { commute: 18, schools: 18, disaster: 12, walk: 10, air: 8, safety: 10, quiet: 7, afford: 8, families: 6, pricePerf: 3 },
   },
   retirees: {
     label: "Retirees",
@@ -341,7 +361,7 @@ function breakdownHtml(r, rankedCount, profile) {
 }
 
 // Per-listing breakdown: how this home's score was built - its own
-// tract's area score, and the listing layer (value / fit / freshness).
+// tract's area score, and the listing layer (value / fit / schools / hazard).
 function listingBreakdownHtml(p, s, profile) {
   const areaRow = s.area !== null
     ? `<tr><td>Area (its tract, ${profile.label}${s.areaInBand === false ? " · tract outside the ranked band, scored on the same percentiles" : ""})</td><td class="bd-num">${Math.round(s.area)}</td><td class="bd-num">50%</td><td class="bd-num">${(0.5 * s.area).toFixed(1)}</td></tr>`
@@ -353,30 +373,33 @@ function listingBreakdownHtml(p, s, profile) {
     p.sqft ? `${p.sqft.toLocaleString("en-US")} sqft` : null, p.lot || null].filter(Boolean).join(" · ");
   const freshTxt = (typeof p.days === "number" ? `${p.days} days on Zillow` : "days on market unknown") +
     (s.cut > 0 ? ` · price cut ${usd(s.cut)} recorded` : "");
-  // Listing layer weights value 35 / fit 25 / freshness 15 / schools 15 /
-  // hazard 10, re-spread when a component is unscored; the layer is half
-  // the home score (or all of it when the area is unscored).
+  // Listing layer weights value 20 / fit 30 / schools 20 / hazard 30,
+  // re-spread when a component is unscored; the layer is half the home
+  // score (or all of it when the area is unscored). Freshness is shown
+  // for information and carries no weight.
   const layerShare = s.area !== null ? 0.5 : 1;
-  const wInLayer = s.layerWeights ?? { value: 0.35, fit: 0.25, fresh: 0.15, schools: 0.15, hazard: 0.1 };
+  const wInLayer = s.layerWeights ?? { value: 0.2, fit: 0.3, schools: 0.2, hazard: 0.3 };
   const schoolsTxt = s.assignedSchools !== null
     ? `assigned schools ${Math.round(s.assignedSchools)}/100` +
       (s.areaAdjusted ? " (replaces tract proficiency in the area score too)" : "")
-    : "assigned schools unknown";
+    : s.schoolsProxy
+      ? `assigned schools not checked yet; tract schools ${Math.round(s.schoolsComponent)}/100 used as a proxy so unknown does not gain by re-spreading`
+      : "assigned schools unknown";
   const hazardTxt = s.hazard !== null
-    ? `flood/fire risk ${Math.round(s.hazard)}/100`
-    : "flood/fire risk unknown";
+    ? `disaster safety ${Math.round(s.hazard)}/100 (parcel flood/fire where known, plus tract earthquake, flood, wildfire, landslide, tsunami and liquefaction exposure)`
+    : "disaster safety unknown";
   const rows = areaRow
     + (s.value !== null ? `<tr><td>Value for money<span class="bd-inputs">${valueTxt}</span></td><td class="bd-num">${Math.round(s.value)}</td><td class="bd-num">${Math.round(layerShare * (wInLayer.value ?? 0) * 100)}%</td><td class="bd-num">${(layerShare * (wInLayer.value ?? 0) * s.value).toFixed(1)}</td></tr>` : "")
     + `<tr><td>Fit for a ${profile.label.toLowerCase()}<span class="bd-inputs">${fitTxt}</span></td><td class="bd-num">${Math.round(s.fit)}</td><td class="bd-num">${Math.round(layerShare * (wInLayer.fit ?? 0) * 100)}%</td><td class="bd-num">${(layerShare * (wInLayer.fit ?? 0) * s.fit).toFixed(1)}</td></tr>`
-    + `<tr><td>Freshness<span class="bd-inputs">${freshTxt}</span></td><td class="bd-num">${Math.round(s.fresh)}</td><td class="bd-num">${Math.round(layerShare * (wInLayer.fresh ?? 0) * 100)}%</td><td class="bd-num">${(layerShare * (wInLayer.fresh ?? 0) * s.fresh).toFixed(1)}</td></tr>`
-    + (s.assignedSchools !== null ? `<tr><td>Assigned schools<span class="bd-inputs">${schoolsTxt}</span></td><td class="bd-num">${Math.round(s.assignedSchools)}</td><td class="bd-num">${Math.round(layerShare * (wInLayer.schools ?? 0) * 100)}%</td><td class="bd-num">${(layerShare * (wInLayer.schools ?? 0) * s.assignedSchools).toFixed(1)}</td></tr>` : "")
+    + `<tr><td>Days on market (not scored)<span class="bd-inputs">${freshTxt}</span></td><td class="bd-num">-</td><td class="bd-num">0%</td><td class="bd-num">0.0</td></tr>`
+    + (s.schoolsComponent !== null && s.schoolsComponent !== undefined ? `<tr><td>${s.schoolsProxy ? "Schools (tract proxy)" : "Assigned schools"}<span class="bd-inputs">${schoolsTxt}</span></td><td class="bd-num">${Math.round(s.schoolsComponent)}</td><td class="bd-num">${Math.round(layerShare * (wInLayer.schools ?? 0) * 100)}%</td><td class="bd-num">${(layerShare * (wInLayer.schools ?? 0) * s.schoolsComponent).toFixed(1)}</td></tr>` : "")
     + (s.hazard !== null ? `<tr><td>Natural disaster risk<span class="bd-inputs">${hazardTxt}</span></td><td class="bd-num">${Math.round(s.hazard)}</td><td class="bd-num">${Math.round(layerShare * (wInLayer.hazard ?? 0) * 100)}%</td><td class="bd-num">${(layerShare * (wInLayer.hazard ?? 0) * s.hazard).toFixed(1)}</td></tr>` : "");
   const notes = [
     s.area === null
       ? `<p class="bd-note">No area score: this home's tract could not be scored under the ${profile.label} profile (its address could not be tract-matched, or a required dimension is unmeasured there), so the home score is the listing layer alone.</p>` : "",
     s.value === null
-      ? `<p class="bd-note">Value for money is not scored for land (no typical-value comparison); fit and freshness re-spread inside the listing layer.</p>` : "",
-    `<p class="bd-note">Home score = ${s.area !== null ? "50% area + 50% listing layer" : "listing layer only"}. The listing layer weights value 35%, fit 25%, freshness 15%, assigned schools 15%, natural disaster risk 10% (re-spread when a component is unmeasured). A low school rating or a high flood/fire factor lowers the score; nothing is gated out of the ranking. Interior condition, HOA and taxes are not scored - the data does not carry them.</p>`,
+      ? `<p class="bd-note">Value for money is not scored for land (no typical-value comparison); the other components re-spread inside the listing layer.</p>` : "",
+    `<p class="bd-note">Home score = ${s.area !== null ? "50% area + 50% listing layer" : "listing layer only"}. The listing layer weights value 20%, fit 30%, assigned schools 20%, natural disaster risk 30% (re-spread when a component is unmeasured). Days on market and price cuts are shown but not scored. A low school rating or a high hazard lowers the score; nothing is gated out of the ranking. Interior condition, foundation health, HOA and taxes are not scored - the data does not carry them.</p>`,
   ].join("");
   return `<details class="pick-breakdown"><summary>Home score breakdown</summary>` +
     `<table class="bd-table"><thead><tr><th>Component</th><th>Score</th>` +

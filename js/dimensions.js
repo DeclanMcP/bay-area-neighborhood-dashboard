@@ -216,6 +216,21 @@ export const DIMENSIONS = [
     format: "num0", scale: "seq", palette: YLORD,
     about: "Landslide risk, ranked as a percentile within the Bay Area (FEMA NRI hazard values).",
   },
+  {
+    key: "liquefaction_share", label: "Disaster: Liquefaction zone share", group: "Disaster risk",
+    format: "pctShare", scale: "seq", palette: YLORD,
+    about: "Share of the tract's land inside a California Geological Survey " +
+      "liquefaction zone, where soil may liquefy in a strong earthquake. " +
+      "Tract share, not a parcel verdict: a house can sit outside the zone " +
+      "in a high-share tract, and the reverse.",
+  },
+  {
+    key: "shz_unevaluated_share", label: "Disaster: Seismic hazard unevaluated share", group: "Disaster risk",
+    format: "pctShare", scale: "seq", palette: YLORD,
+    about: "Share of the tract's land the California Geological Survey has " +
+      "not yet evaluated for liquefaction or earthquake-induced landslide. " +
+      "Absence from the liquefaction map is not evidence of safety here.",
+  },
   // --- Environment & insurance -----------------------------------------
   {
     key: "water_pctile", label: "Water Quality", group: "Air, water & insurance",

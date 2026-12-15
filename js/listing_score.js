@@ -8,14 +8,18 @@
 //     score is then the listing layer alone, and the row is badged.
 //   Listing (50%): what can be measured about this specific home -
 //     value for money vs the tract's Zillow typical value, fit to the
-//     profile (type, beds, size, lot), freshness (days on market,
-//     with a bonus for a recorded price cut), the assigned schools'
-//     GreatSchools ratings, and the parcel's natural disaster risk
-//     (First Street Flood/Fire Factor). Inside the layer the weights
-//     are value 35 / fit 25 / freshness 15 / schools 15 / hazard 10;
-//     a component that cannot be measured (land has no ZHVI comparison,
-//     a house with no assigned-school or hazard data) drops out and
-//     the rest re-spread, the same rule the tract engine uses.
+//     profile (type, beds, size, lot), the assigned schools'
+//     GreatSchools ratings, and natural disaster risk (parcel First
+//     Street Flood/Fire Factor where known, plus the tract hazard
+//     composite below). Inside the layer the weights are value 20 /
+//     fit 30 / schools 20 / hazard 30; a component that cannot be
+//     measured (land has no ZHVI comparison, a house with no
+//     assigned-school data) drops out and the rest re-spread, the same
+//     rule the tract engine uses. Freshness is shown but not scored
+//     (Declan, 2026-12-15): a stale listing can mean negotiating
+//     leverage, and a price cut is already captured by the lower
+//     price in the value component, so rewarding either double-counts
+//     cheapness and favours fixer-uppers.
 //     Nothing is gated out of the ranking: a bad school rating or a
 //     high flood factor lowers the score, it does not hide the house
 //     (Declan, 2026-11-29).
@@ -44,15 +48,18 @@ export function parsePriceCut(note) {
 }
 
 // Piecewise-linear value score from price / tract typical value.
+// Softened 2026-12-15: the old anchors gave a perfect 100 to anything
+// priced under 80% of tract typical value, which mostly selects for
+// condition, permit and lot defects the data cannot see.
 const VALUE_ANCHORS = [
-  [0.80, 100], [0.90, 85], [1.00, 65], [1.10, 45], [1.20, 25], [1.35, 0],
+  [0.75, 90], [0.85, 80], [0.95, 68], [1.05, 52], [1.15, 36], [1.30, 15], [1.45, 0],
 ];
 function valueScore(pick, tractProps) {
   if (pick.type === "Land") return null; // no ZHVI comparison for a lot
   const typical = tractProps?.home_value;
   if (typeof typical !== "number" || typical <= 0 || typeof pick.price !== "number") return null;
   const ratio = pick.price / typical;
-  if (ratio <= VALUE_ANCHORS[0][0]) return 100;
+  if (ratio <= VALUE_ANCHORS[0][0]) return VALUE_ANCHORS[0][1];
   for (let i = 1; i < VALUE_ANCHORS.length; i++) {
     const [x1, y1] = VALUE_ANCHORS[i];
     const [x0, y0] = VALUE_ANCHORS[i - 1];
@@ -79,14 +86,14 @@ function sizeScore(sqft) {
 }
 function lotScore(acres) {
   if (typeof acres !== "number") return 45;
-  return acres >= 0.25 ? 100 : acres >= 0.15 ? 80 : acres >= 0.10 ? 65 : acres >= 0.05 ? 45 : 30;
+  return acres >= 0.20 ? 100 : acres >= 0.15 ? 85 : acres >= 0.12 ? 70 : acres >= 0.08 ? 50 : acres >= 0.05 ? 35 : 20;
 }
 function fitScore(pick, profileKey) {
   const type = TYPE_SCORES[profileKey]?.[pick.type] ?? 50;
   const beds = bedScore(pick.beds, profileKey);
   const size = sizeScore(pick.sqft);
   if (profileKey === "young_family") {
-    return 0.35 * type + 0.30 * beds + 0.15 * size + 0.20 * lotScore(parseLotAcres(pick.lot));
+    return 0.25 * type + 0.25 * beds + 0.20 * size + 0.30 * lotScore(parseLotAcres(pick.lot));
   }
   if (profileKey === "first_time") return 0.40 * type + 0.30 * beds + 0.30 * size;
   if (profileKey === "retirees") return 0.50 * type + 0.30 * beds + 0.20 * size;
@@ -134,15 +141,51 @@ export function assignedSchoolScore(pick) {
   return (parts.reduce((a, p) => a + p.w * p.v, 0) / wsum) * 10; // 0-100
 }
 
-// Natural disaster risk (First Street Flood/Fire Factor 1-10).
-// Higher factor = higher risk = lower score. The worst risk dominates.
-// Returns null when neither factor is on file.
-export function hazardScore(pick) {
-  const scores = [];
-  if (typeof pick.flood === "number") scores.push((11 - pick.flood) * 10);
-  if (typeof pick.fire === "number") scores.push((11 - pick.fire) * 10);
-  if (!scores.length) return null;
-  return Math.min(...scores);
+// Tract disaster safety, 0-100 (higher = safer). Combines the FEMA
+// NRI Bay Area risk percentiles already in the GeoJSON (earthquake,
+// wildfire, flood, landslide, tsunami) with the California Geological
+// Survey liquefaction-zone share of the tract. Unevaluated seismic
+// hazard land counts as half-risk rather than safe: absence from the
+// liquefaction map is not evidence of safety where CGS has not
+// evaluated. The worst component dominates (40% of the risk), so one
+// severe hazard cannot be averaged away. Tsunami is null inland,
+// where it is treated as no tsunami risk. This is tract exposure,
+// not foundation health: no dataset here knows a house's foundation
+// type, bolting or settlement, which stay inspection items.
+export function tractDisasterSafety(props) {
+  if (!props) return null;
+  const liq = typeof props.liquefaction_share === "number"
+    ? Math.min(100, props.liquefaction_share * 100 +
+        (typeof props.shz_unevaluated_share === "number" ? props.shz_unevaluated_share * 50 : 0))
+    : null;
+  const parts = [
+    { w: 0.25, v: liq },
+    { w: 0.20, v: props.risk_eq },
+    { w: 0.20, v: props.risk_flood },
+    { w: 0.15, v: props.risk_fire },
+    { w: 0.10, v: props.risk_landslide },
+    { w: 0.10, v: typeof props.risk_tsunami === "number" ? props.risk_tsunami : 0 },
+  ].filter((p) => typeof p.v === "number" && Number.isFinite(p.v));
+  if (!parts.length) return null;
+  const wsum = parts.reduce((a, p) => a + p.w, 0);
+  const mean = parts.reduce((a, p) => a + p.w * p.v, 0) / wsum;
+  const worst = Math.max(...parts.map((p) => p.v));
+  return Math.max(0, Math.min(100, 100 - (0.6 * mean + 0.4 * worst)));
+}
+
+// Natural disaster risk for one listing. Parcel First Street
+// Flood/Fire Factor (1-10, worst dominates) counts half where known;
+// the tract composite counts the other half, and stands alone when no
+// parcel factor is on file, so a house with missing parcel data no
+// longer gains by having its hazard weight re-spread to value/fit.
+export function hazardScore(pick, tractProps = null) {
+  const parcel = [];
+  if (typeof pick.flood === "number") parcel.push((11 - pick.flood) * 10);
+  if (typeof pick.fire === "number") parcel.push((11 - pick.fire) * 10);
+  const parcelScore = parcel.length ? Math.min(...parcel) : null;
+  const tractScore = tractDisasterSafety(tractProps);
+  if (parcelScore !== null && tractScore !== null) return 0.5 * parcelScore + 0.5 * tractScore;
+  return parcelScore ?? tractScore;
 }
 
 // Score one listing. tractEntry: the ranked entry for the listing's own
@@ -162,13 +205,17 @@ export function scoreListing(pick, tractEntry, tractProps, profileKey = "young_f
   const fit = fitScore(pick, profileKey);
   const fresh = freshScore(pick);
   const assigned = assignedSchoolScore(pick);
-  const hazard = hazardScore(pick);
+  // Unknown assigned schools must not gain by re-spreading their weight
+  // to value/fit/hazard. Until the assigned ratings are checked, the
+  // tract schools component stands in as a labelled proxy.
+  const schoolsProxy = assigned === null && typeof tractEntry?.comps?.schools === "number";
+  const schools = assigned ?? (schoolsProxy ? tractEntry.comps.schools : null);
+  const hazard = hazardScore(pick, tractProps);
   const comps = [
-    { id: "value", w: 0.35, v: value },
-    { id: "fit", w: 0.25, v: fit },
-    { id: "fresh", w: 0.15, v: fresh },
-    { id: "schools", w: 0.15, v: assigned },
-    { id: "hazard", w: 0.10, v: hazard },
+    { id: "value", w: 0.20, v: value },
+    { id: "fit", w: 0.30, v: fit },
+    { id: "schools", w: 0.20, v: schools },
+    { id: "hazard", w: 0.30, v: hazard },
   ].filter((c) => c.v !== null && Number.isFinite(c.v));
   const wsum = comps.reduce((s, c) => s + c.w, 0);
   const layer = comps.reduce((s, c) => s + c.w * c.v, 0) / wsum;
@@ -190,6 +237,8 @@ export function scoreListing(pick, tractEntry, tractProps, profileKey = "young_f
     home, area, layer, layerWeights,
     areaAdjusted,
     assignedSchools: assigned,
+    schoolsComponent: schools,
+    schoolsProxy,
     hazard,
     value: comps.find((c) => c.id === "value")?.v ?? null,
     fit, fresh,

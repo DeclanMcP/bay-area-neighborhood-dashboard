@@ -41,6 +41,8 @@ const ROWS = [
   ["Flood (Bay Area pctile)", "risk_flood", "num0"],
   ["Tsunami (Bay Area pctile)", "risk_tsunami", "num0"],
   ["Landslide (Bay Area pctile)", "risk_landslide", "num0"],
+  ["Liquefaction zone, share of tract (CGS)", "liquefaction_share", "pctShare"],
+  ["Seismic hazard unevaluated, share of tract (CGS)", "shz_unevaluated_share", "pctShare"],
   ["Expected annual loss / resident", "eal_per_capita", "usd"],
   ["Water quality (state pctile, higher=worse)", "water_pctile", "num0"],
   ["Air pollution (avg state pctile, higher=worse)", "air_pollution", "num0"],
