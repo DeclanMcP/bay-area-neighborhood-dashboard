@@ -80,13 +80,35 @@ function bedScore(beds, profileKey) {
   if (profileKey === "investor") return beds >= 4 ? 100 : beds === 3 ? 90 : beds === 2 ? 70 : 50;
   return beds >= 4 ? 100 : beds === 3 ? 85 : beds === 2 ? 50 : 25; // young family / first-time
 }
+// Smooth diminishing-return curves (Declan, 2026-12-15), replacing the
+// old fixed bands whose cliff edges scored a 1,099 sqft house 40 and a
+// 1,100 sqft house 55. Piecewise-linear between anchors: every extra
+// 100 sqft of house and every extra 500 sqft of lot helps a little,
+// less once the house or lot is already large enough.
+function interp(anchors, x) {
+  if (x <= anchors[0][0]) return anchors[0][1];
+  for (let i = 1; i < anchors.length; i++) {
+    const [x1, y1] = anchors[i];
+    const [x0, y0] = anchors[i - 1];
+    if (x <= x1) return y0 + ((x - x0) / (x1 - x0)) * (y1 - y0);
+  }
+  return anchors[anchors.length - 1][1];
+}
+const SIZE_ANCHORS = [ // house sqft -> score
+  [600, 10], [800, 25], [1000, 40], [1200, 55], [1400, 68],
+  [1600, 78], [1800, 86], [2000, 92], [2400, 97], [3000, 100],
+];
 function sizeScore(sqft) {
   if (typeof sqft !== "number") return 50;
-  return sqft >= 2000 ? 100 : sqft >= 1600 ? 85 : sqft >= 1300 ? 70 : sqft >= 1100 ? 55 : sqft >= 900 ? 40 : 25;
+  return interp(SIZE_ANCHORS, sqft);
 }
+const LOT_ANCHORS = [ // lot sqft -> score
+  [1500, 10], [2500, 25], [3500, 40], [4500, 52], [5500, 63],
+  [6500, 72], [8000, 82], [10000, 90], [13000, 96], [17424, 100],
+];
 function lotScore(acres) {
   if (typeof acres !== "number") return 45;
-  return acres >= 0.20 ? 100 : acres >= 0.15 ? 85 : acres >= 0.12 ? 70 : acres >= 0.08 ? 50 : acres >= 0.05 ? 35 : 20;
+  return interp(LOT_ANCHORS, acres * 43560);
 }
 function fitScore(pick, profileKey) {
   const type = TYPE_SCORES[profileKey]?.[pick.type] ?? 50;
