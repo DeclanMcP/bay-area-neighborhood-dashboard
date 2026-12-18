@@ -472,6 +472,10 @@
 // Home score, except Fremont keeps 6 with Canyon Heights on file;
 // Fremont has 12 houses under the cap in total, San Jose 87 (41 over
 // $1M and listed before Dec 5 were not opened), San Bruno 4, Brisbane 1.
+// Update Dec 18 midday: 4455 San Juan Ave, Fremont went pending
+// Dec 18 at $1,100,000 (listed Dec 10, offers were due Dec 21),
+// verified live on homedetails; removed from the file and 32993
+// Lake Bluestone St backfilled. Cody Ct returns to the top 5.
 // Dropped from the file (still for sale, below the top 5): 32993 Lake
 // Bluestone St (69.5), 33181 Lake Lanier Pl (66.8) and 33866 Gannet Ter
 // (64.7), Fremont; 57 N 34th St (68.8), 106
@@ -840,12 +844,12 @@ export const ZILLOW_PICKS = {
     { address: "4760 Lyric Ln", price: 1149000, beds: 6, baths: 3, sqft: 1803, lot: "10,019 sqft lot", type: "House", days: 14, note: "Listed Dec 3; pending Dec 11, back for sale Dec 15. Assigned schools Christopher K-8 5/10, Davis Middle 2/10, Hill HS 5/10 per Zillow Dec 18, fails the school limit.", schools: { elem: 5, middle: 2, high: 5 }, url: "https://www.zillow.com/homedetails/4760-Lyric-Ln-San-Jose-CA-95111/19814305_zpid/" },
   ],
   "Fremont": [
-    { address: "4455 San Juan Ave", price: 1100000, beds: 3, baths: 2, sqft: 1573, lot: "7,377 sqft lot", type: "House", days: 8, note: "Listed Dec 10.", schools: { elem: 8, middle: 9, high: 10 }, url: "https://www.zillow.com/homedetails/4455-San-Juan-Ave-Fremont-CA-94536/25005132_zpid/" },
     { address: "4928 Cody Ct", price: 1200000, beds: 3, baths: 2, sqft: 1078, lot: "6,000 sqft lot", type: "House", days: 23, note: "Listed Nov 25; pending Dec 11; back on market Dec 14 at the same price (price history shows listed again Dec 15); deep dive Dec 1.", schools: { elem: 7, middle: 8, high: 7 }, url: "https://www.zillow.com/homedetails/4928-Cody-Ct-Fremont-CA-94538/25043993_zpid/" },
     { address: "37902 Vallejo St", price: 1099950, beds: 3, baths: 3, sqft: 1236, lot: "4,034 sqft lot", type: "House", days: 36, note: "Listed Nov 12 at $1,199,950; cut $100,000 on Dec 1 to $1,099,950.", schools: { elem: 9, middle: 8, high: 9 }, url: "https://www.zillow.com/homedetails/37902-Vallejo-St-Fremont-CA-94536/25020031_zpid/" },
     { address: "38053 Canyon Heights Dr", price: 999000, beds: 3, baths: 2, sqft: 922, lot: "6,000 sqft lot", type: "House", days: 66, note: "Listed Oct 13; opening $900k, ceiling $925k, price-only.", schools: { elem: 6, middle: 8, high: 9 }, url: "https://www.zillow.com/homedetails/38053-Canyon-Heights-Dr-Fremont-CA-94536/25018567_zpid/" },
     { address: "Undisclosed address, 94538", price: 199999, beds: null, baths: null, sqft: null, lot: "3,000 sqft", type: "Land", days: 72, note: "Undeveloped raw land, surveyed.", url: "https://www.zillow.com/homedetails/Fremont-CA-94538/444776316_zpid/" },
     { address: "3044 Dickens Ct", price: 999000, beds: 3, baths: 2, sqft: 1040, lot: "5,206 sqft lot", type: "House", days: 0, note: "Listed Dec 18. Assigned schools Brookvale/Thornton/American 7/9/10 per Zillow Dec 18.", schools: { elem: 7, middle: 9, high: 10 }, url: "https://www.zillow.com/homedetails/3044-Dickens-Ct-Fremont-CA-94536/25013768_zpid/" },
+    { address: "32993 Lake Bluestone St", price: 888000, beds: 2, baths: 2, sqft: 960, lot: "3,120 sqft lot", type: "House", days: 28, note: "Listed Nov 20; backfilled Dec 18 after San Juan Ave went pending. Assigned schools Warwick/Thornton/American 9/9/10 per Zillow Dec 16.", schools: { elem: 9, middle: 9, high: 10 }, url: "https://www.zillow.com/homedetails/32993-Lake-Bluestone-St-Fremont-CA-94555/25048464_zpid/" },
     { address: "42663 Hamilton Way", price: 1099000, beds: 3, baths: 2, sqft: 1000, lot: "5,000 sqft lot", type: "House", days: 2, note: "Relisted Dec 16 at $1,099,000 on homedetails (search card showed $1,050,000); prior listing Sep 3 at $1,199,000, removed Oct 16. Assigned schools Grimmer/Horner/Irvington 6/9/10 per Zillow Dec 18.", schools: { elem: 6, middle: 9, high: 10 }, url: "https://www.zillow.com/homedetails/42663-Hamilton-Way-Fremont-CA-94538/25041657_zpid/" },
   ],
   "San Mateo": [
