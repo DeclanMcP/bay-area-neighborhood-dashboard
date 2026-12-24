@@ -1025,6 +1025,7 @@ export const ZILLOW_PICKS = {
     { address: "Undisclosed address, 94538", price: 199999, beds: null, baths: null, sqft: null, lot: "3,000 sqft", type: "Land", days: 77, note: "Undeveloped raw land, surveyed.", url: "https://www.zillow.com/homedetails/Fremont-CA-94538/444776316_zpid/" },
     { address: "32993 Lake Bluestone St", price: 888000, beds: 2, baths: 2, sqft: 960, lot: "3,120 sqft lot", type: "House", days: 33, note: "Listed Nov 20; backfilled Dec 18 after San Juan Ave went pending. Assigned schools Warwick/Thornton/American 9/9/10 per Zillow Dec 16.", schools: { elem: 9, middle: 9, high: 10 }, url: "https://www.zillow.com/homedetails/32993-Lake-Bluestone-St-Fremont-CA-94555/25048464_zpid/" },
     { address: "42663 Hamilton Way", price: 1099000, beds: 3, baths: 2, sqft: 1000, lot: "5,000 sqft lot", type: "House", days: 7, note: "Relisted Dec 16 at $1,099,000 on homedetails (search card showed $1,050,000); prior listing Sep 3 at $1,199,000, removed Oct 16. Assigned schools Grimmer/Horner/Irvington 6/9/10 per Zillow Dec 18.", schools: { elem: 6, middle: 9, high: 10 }, url: "https://www.zillow.com/homedetails/42663-Hamilton-Way-Fremont-CA-94538/25041657_zpid/" },
+    { address: "3864 Jamestown Rd", price: 1099000, beds: 3, baths: 2, sqft: 1112, lot: "5,310 sqft lot", type: "House", days: 70, note: "Reopened Dec 23 after flood/crime research. Listed Oct 14 at $1,198,000; cut Dec 16 to $1,099,000. Flip: bought May 28, 2026 for $1,075,000, updated. FEMA Zone AE (BFE ~32 ft NAVD88, floor elevation unknown, flood insurance mandatory) but Flood Factor 1/10; CGS liquefaction zone. Assigned schools Grimmer/Horner/Irvington 6/9/10.", schools: { elem: 6, middle: 9, high: 10 }, flood: 1, fire: 1, url: "https://www.zillow.com/homedetails/3864-Jamestown-Rd-Fremont-CA-94538/25041104_zpid/" },
     { address: "33181 Lake Lanier Pl", price: 898888, beds: 2, baths: 1, sqft: 880, lot: "3,120 sqft lot", type: "House", days: 58, note: "Listed Oct 26; backfilled Dec 23 after Dickens Ct went pending. Assigned schools Warwick/Thornton/American 9/9/10 per Zillow Dec 23.", schools: { elem: 9, middle: 9, high: 10 }, url: "https://www.zillow.com/homedetails/33181-Lake-Lanier-Pl-Fremont-CA-94555/25048553_zpid/" },
   ],
   "San Mateo": [
@@ -1107,12 +1108,10 @@ export const ZILLOW_PICKS = {
 // Houses Declan ruled out on a visit or on the record. They are still
 // for sale, but they must NOT be re-added to ZILLOW_PICKS and must NOT
 // appear in the daily digest top 5. The daily refresh must check this
-// list before adding any candidate. Jamestown is listed here even
-// though it was never in ZILLOW_PICKS, so the refresh does not add it.
+// list before adding any candidate.
 export const RULED_OUT_PICKS = [
   { address: "36846 Niles Blvd", place: "Fremont", price: 1050000, reason: "Declan Dec 1: concrete slab next to the railroad track; rules it out for garden/DIY and adds rail noise. Do not recommend.", url: "https://www.zillow.com/homedetails/36846-Niles-Blvd-Fremont-CA-94536/25016491_zpid/" },
   { address: "37275 Dondero Way", place: "Fremont", price: 999888, reason: "Declan Dec 1: in a dangerous part of the neighborhood. Centerville is one of the five higher-crime Fremont neighborhoods (violent index 38 vs 29 citywide).", url: "https://www.zillow.com/homedetails/37275-Dondero-Way-Fremont-CA-94536/25006016_zpid/" },
-  { address: "3864 Jamestown Rd", place: "Fremont", price: 1099000, reason: "FEMA Zone AE flood (only shortlist house in an SFHA, mandatory flood insurance) and Irvington is one of the five higher-crime Fremont neighborhoods (violent index 42 vs 29 citywide; property crime B-, car break-ins). Declan Dec 1 confirmed it is a higher-crime area for Fremont.", url: "https://www.zillow.com/homedetails/3864-Jamestown-Rd-Fremont-CA-94538/25041104_zpid/" },
 ];
 
 // Dashboard place names that are neighbourhoods of a Zillow search city.
