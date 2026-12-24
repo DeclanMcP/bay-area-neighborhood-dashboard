@@ -121,8 +121,8 @@ export const DIMENSIONS = [
       "distance to the nearest stop and jobs reachable in 45 minutes.",
   },
   {
-    key: "commute_menlo_min", label: "Commute to Menlo Park", group: "Getting around & noise",
-    format: "num0", scale: "seq", palette: TEAL, unit: "min drive, free-flow",
+    key: "commute_blend_min", label: "Commute to Menlo Park", group: "Getting around & noise",
+    format: "num0", scale: "seq", palette: TEAL, unit: "min drive, free-flow/peak blend",
     about: "Drive time from the tract centroid to Meta's Menlo Park campus " +
       "(1 Hacker Way), routed on the OpenStreetMap road network with OSRM at " +
       "free-flow speeds: no live traffic, so peak-hour drives run longer, " +

@@ -16,6 +16,8 @@ const ROWS = [
   ["Walkability, EPA index (of 20)", "walk_index", "num1"],
   ["Transit frequency (services/hr, PM peak)", "transit_freq", "num1"],
   ["Commute to Menlo Park (min, free-flow drive)", "commute_menlo_min", "num0"],
+  ["Commute to Menlo Park (min, modelled peak drive)", "commute_peak_min", "num0"],
+  ["Commute scored (min, free-flow/peak blend)", "commute_blend_min", "num0"],
   ["Distance to nearest transit stop (m)", "transit_dist", "num0"],
   ["Share of tract with transit service", "transit_served", "pctShare"],
   ["Jobs within 45 min by car", "jobs_auto", "num0"],

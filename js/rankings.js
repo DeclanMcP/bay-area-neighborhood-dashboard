@@ -111,8 +111,13 @@ const DIMS = {
   },
   commute: {
     label: "Commute to Menlo Park", short: "commute", invert: true,
-    measure: (p) => p.commute_menlo_min,
-    inputs: (p) => `${Math.round(p.commute_menlo_min)} min free-flow drive to Menlo Park (OSRM; peak runs longer)`,
+    // Blend of free-flow and modelled peak-hour drive (Declan,
+    // 2026-12-23): free-flow alone flattered long freeway commutes.
+    measure: (p) => (typeof p.commute_blend_min === "number"
+      ? p.commute_blend_min : p.commute_menlo_min),
+    inputs: (p) => `${Math.round(p.commute_menlo_min)} min free-flow / ` +
+      `${Math.round(p.commute_peak_min)} min modelled peak drive to Menlo Park ` +
+      `(blend ${Math.round(p.commute_blend_min)} min scored)`,
   },
   quiet: {
     label: "Quiet (low traffic noise)", short: "quiet", invert: true,
