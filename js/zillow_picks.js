@@ -1154,6 +1154,39 @@
 // on file; San Bruno 1 eligible plus Masson Ave and Colby Way
 // coming soon, Redwood City 4 disclosed plus 1 undisclosed, San
 // Jose 82 results, Daly City 4 disclosed eligible plus Mateo Ave.
+// Tri-Valley seeding, same evening 2026-12-29 (Declan added Livermore,
+// then the whole Tri-Valley, to scope that day): Livermore, Pleasanton,
+// San Ramon and Danville searched live on Zillow, $1.2M cap,
+// single-family only; Dublin picks on file are stale (Nov 17) and were
+// not refreshed tonight (4-city cap), so Dublin is first in the next
+// rotation. No eligible house in the four cities was listed Dec 28-29:
+// newest visible were coming-soon (1730 5th St, Livermore, listed Dec
+// 26, $979,000; 2364 Goldcrest Cir, Pleasanton, Dec 26, on leased land;
+// 833 Heritage Pl, San Ramon, date on market Dec 28, $1,098,000, nearby
+// schools 10/10/10), none added. Danville has zero eligible houses
+// under the cap (1 result, a Magee Preserve teaser card). Pleasanton
+// has 3 active houses under the cap (8 results incl. 2 plan cards and
+// 1 sign-in-gated), San Ramon 4 (7 results incl. 2 teaser cards),
+// Livermore about 35 specific houses among 64 results (11 plan/teaser
+// cards, 13 out-of-city promoted cards, 4 sign-in-gated unverifiable);
+// 13 Livermore houses were opened on homedetails and scored, the rest
+// scanned on cards. Excluded from the Livermore file: 1473 Bluebell Dr
+// ($889,900, foreclosure status), 4894 Las Positas Rd ($699,000,
+// builder describes the collection as condos), and 7777 Del Valle Rd
+// ($1,100,000, 2,800 sqft on 4.99 acres, 318 days), 4832 Las Positas Rd
+// ($963,407 new construction, $540/mo HOA) and 3001 Worthing Cmn
+// ($935,000), which the Census Geocoder cannot tract-match, so they
+// would rank on listing layer alone and distort the ranking; all three
+// still for sale. Zillow homedetails pages tonight label schools
+// "Nearby schools" only, never assigned, so no Tri-Valley pick carries
+// assigned ratings yet: all are unverified against the hard school
+// limit, not passed, and nearby ratings are recorded in each note.
+// Highest Tri-Valley Home scores: 1816 Sinclair Dr, Pleasanton 63.4
+// (area 59.6), 4150 Florida Ct and 1155 Locust St, Livermore 62.0
+// each; none enters the overall top 5 (cut 64.2). Livermore's best
+// tract scores 60.4, San Ramon's 53.0; Pleasanton and Danville have no
+// tract through the ranking gates. Picks keep at most 5 houses per
+// place by Home score.
 // Prices and availability
 // change; every address links to the live listing so it can be re-checked
 // in one click. Refresh by re-running the same Zillow searches, not from
@@ -1248,6 +1281,26 @@ export const ZILLOW_PICKS = {
     { address: "6963 Portage Rd", price: 1149000, beds: 4, baths: 2, sqft: 1592, lot: "6,012 sqft lot", type: "House", days: 52, note: "", url: "https://www.zillow.com/homedetails/6963-Portage-Rd-Dublin-CA-94568/25065768_zpid/" },
     { address: "6830 Amador Valley Blvd", price: 999998, beds: 3, baths: 2, sqft: 1276, lot: "5,265 sqft lot", type: "House", days: 29, note: "Listed Nov 13.", url: "https://www.zillow.com/homedetails/6830-Amador-Valley-Blvd-Dublin-CA-94568/25065334_zpid/" },
     { address: "8398 Cypress Ct", price: 1068000, beds: 4, baths: 2, sqft: 1440, lot: "5,013 sqft lot", type: "House", days: 36, note: "Listed Nov 6.", url: "https://www.zillow.com/homedetails/8398-Cypress-Ct-Dublin-CA-94568/25069583_zpid/" },
+  ],
+  "Livermore": [
+    { address: "4150 Florida Ct", price: 950000, beds: 4, baths: 2, sqft: 1812, lot: "8,983 sqft lot", type: "House", days: 46, note: "Relisted Nov 13 at $950,000 after a Sep 16 cut to $999,999. Nearby schools Jackson Avenue/East Avenue/Livermore HS 6/7/8 per Zillow Dec 29; assigned ratings unverified.", url: "https://www.zillow.com/homedetails/4150-Florida-Ct-Livermore-CA-94550/24946572_zpid/" },
+    { address: "1155 Locust St", price: 749900, beds: 3, baths: 1, sqft: 1048, lot: "5,903 sqft lot", type: "House", days: 53, note: "Listed Nov 6; pending Nov 18 and Nov 21; back on market Dec 5 at the same price. Nearby schools Marylin Avenue/Junction Avenue K-8/Granada HS 5/4/9 per Zillow Dec 29; assigned ratings unverified.", url: "https://www.zillow.com/homedetails/1155-Locust-St-Livermore-CA-94551/24936308_zpid/" },
+    { address: "350 Jensen St", price: 1100000, beds: 4, baths: 2, sqft: 1480, lot: "5,150 sqft lot", type: "House", days: 48, note: "Listed Nov 11. Successor trustee sale. Nearby schools Jackson Avenue/East Avenue/Livermore HS 6/7/8 per Zillow Dec 29; assigned ratings unverified.", url: "https://www.zillow.com/homedetails/350-Jensen-St-Livermore-CA-94550/24939369_zpid/" },
+    { address: "2026 Verbena Cmn", price: 749000, beds: 3, baths: 3, sqft: 1526, lot: "4,067 sqft lot", type: "House", days: 39, note: "First listed Oct 2 at $1,099,000; relisted Nov 20 at $849,000; cut Dec 8 to $749,000. HOA $145/mo. Nearby schools Altamont Creek/Christensen/Livermore HS 7/7/8 per Zillow Dec 29; assigned ratings unverified.", url: "https://www.zillow.com/homedetails/2026-Verbena-Cmn-Livermore-CA-94551/24954455_zpid/" },
+    { address: "6832 Tiffany Cmn", price: 1049000, beds: 4, baths: 3, sqft: 1747, lot: "3,760 sqft lot", type: "House", days: 21, note: "Listed Dec 8. HOA $155/mo. Nearby schools Altamont Creek/Christensen/Livermore HS 7/7/8 per Zillow Dec 29; assigned ratings unverified.", url: "https://www.zillow.com/homedetails/6832-Tiffany-Cmn-Livermore-CA-94551/24954448_zpid/" },
+  ],
+  "Pleasanton": [
+    { address: "1816 Sinclair Dr", price: 950000, beds: 2, baths: 2, sqft: 1056, lot: "4,720 sqft lot", type: "House", days: 105, note: "Listed Sep 16 at $999,999; cut Oct 23 to $980,000 and Dec 6 to $950,000. Nearby schools Mohr/Harvest Park/Amador Valley HS 10/9/10 per Zillow Dec 29; assigned ratings unverified.", url: "https://www.zillow.com/homedetails/1816-Sinclair-Dr-Pleasanton-CA-94588/25083765_zpid/" },
+    { address: "204 Kottinger Dr", price: 988000, beds: 3, baths: 1, sqft: 938, lot: "4,085 sqft lot", type: "House", days: 26, note: "Listed Dec 4. Nearby schools Valley View/Pleasanton Middle/Amador Valley HS 8/7/10 per Zillow Dec 29; assigned ratings unverified.", url: "https://www.zillow.com/homedetails/204-Kottinger-Dr-Pleasanton-CA-94566/241576735_zpid/" },
+    { address: "4042 Rennellwood Way", price: 999000, beds: 2, baths: 2, sqft: 1280, lot: "3,486 sqft lot", type: "House", days: 160, note: "Listed Jul 23 at $1,050,000; cut Oct 9 to $1,040,000 and Nov 11 to $999,000. Nearby schools Alisal/Harvest Park/Amador Valley HS 7/9/10 per Zillow Dec 29; assigned ratings unverified.", url: "https://www.zillow.com/homedetails/4042-Rennellwood-Way-Pleasanton-CA-94566/25075946_zpid/" },
+  ],
+  "San Ramon": [
+    { address: "540 Ivy Pointe Cir", price: 1099000, beds: 4, baths: 3, sqft: 2011, lot: "2,260 sqft lot", type: "House", days: 46, note: "Duet, attached end unit (Zillow home type SingleFamily, subtype Residential Duet; listing calls it duet-style townhouse). Relisted Nov 14 at $1,099,000 after cuts from $1,298,000. HOA $338/mo. Nearby schools Coyote Creek/Gale Ranch/Dougherty Valley HS 10/10/10 per Zillow Dec 29; assigned ratings unverified.", url: "https://www.zillow.com/homedetails/540-Ivy-Pointe-Cir-San-Ramon-CA-94582/18456240_zpid/" },
+    { address: "37 San Piedras Pl", price: 1175000, beds: 4, baths: 2, sqft: 1447, lot: "6,969 sqft lot", type: "House", days: 63, note: "Listed Oct 29 at $1,199,999; cut Dec 10 to $1,175,000. Nearby schools Walt Disney/Pine Valley/California HS 10/10/10 per Zillow Dec 29; assigned ratings unverified.", url: "https://www.zillow.com/homedetails/37-San-Piedras-Pl-San-Ramon-CA-94583/18447726_zpid/" },
+    { address: "139 Cortona Dr", price: 1129000, beds: 2, baths: 3, sqft: 1964, lot: "3,049 sqft lot", type: "House", days: 40, note: "Listed Nov 20 at $1,179,000; cut Dec 10 to $1,129,000. HOA $248/mo. Nearby schools Walt Disney/Iron Horse/California HS 10/10/10 per Zillow Dec 29; assigned ratings unverified.", url: "https://www.zillow.com/homedetails/139-Cortona-Dr-San-Ramon-CA-94582/18451605_zpid/" },
+    { address: "25 Marilyn Pl", price: 1198000, beds: 4, baths: 2, sqft: 1232, lot: "7,840 sqft lot", type: "House", days: 68, note: "Relisted Oct 23 at $1,198,000 after a Feb-Sep listing cut from $1,277,888. Nearby schools Neil A. Armstrong/Pine Valley/California HS 10/10/10 per Zillow Dec 29; assigned ratings unverified.", url: "https://www.zillow.com/homedetails/25-Marilyn-Pl-San-Ramon-CA-94583/18447378_zpid/" },
+  ],
+  "Danville": [
   ],
   "Martinez": [
     { address: "2214 Pacheco Blvd", price: 658500, beds: 3, baths: 2, sqft: 1316, lot: "3,920 sqft lot", type: "House", days: 34, note: "Price cut $1,400 on Nov 6.", url: "https://www.zillow.com/homedetails/2214-Pacheco-Blvd-Martinez-CA-94553/18490327_zpid/" },
