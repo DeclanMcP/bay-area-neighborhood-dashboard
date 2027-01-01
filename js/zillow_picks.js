@@ -1279,6 +1279,35 @@
 // today; all days advanced by one. Picks keep at most 5 houses per
 // place by Home score, except Fremont keeps 6 with Canyon Heights on
 // file; Pleasanton 3, San Ramon 3, Danville 0 under the cap.
+// Fremont, Redwood City, San Bruno and Daly City picks were refreshed
+// again the same way on 2027-01-01 (late morning PT; Declan asked Jan 1
+// for Fremont and Redwood City every day, and the morning run had
+// covered other cities). No eligible house in the four cities was
+// listed Dec 31-Jan 1 and no on-file price changed. Dropped: 133 San
+// Diego Ave, San Bruno went pending Dec 30 at $1,200,000 (was in the
+// Dec 31 overall top 5 at Home 65.0), 131 Oliver St, Daly City went
+// pending Dec 29 at $1,198,000 (schools 4/7/5, already excluded by the
+// school limit), and 1137 Hanover St, Daly City is off market
+// (homedetails reverted to a prior sold record; schools 4/7/5). No
+// backfill available: San Bruno has zero eligible active houses under
+// the cap (3941 Colby Way still coming soon at $1,000,000, date on
+// market Dec 27; 698 Masson Ave stays out as multi-unit), Daly City
+// keeps 2 (815 Stoneyford Dr, 454 Oriente St). Still coming soon, not
+// active: 3946 Baldwin Ct, Fremont ($1,200,000) and 3941 Colby Way,
+// San Bruno. No back-on-market returns among the pending rechecks in
+// the four cities (Dickens Ct, San Juan Ave, Blanchard St, Condon St,
+// Vallejo St, Grau Dr and Lake Lanier Pl, Fremont; Middlefield Rd,
+// Bonita Ave and Glendale Ave, Redwood City; Hensley Ave, Santa Maria
+// Ave and Crystal Springs Rd, San Bruno; Gilman Dr, Melissa Cir,
+// Northaven Dr, Accacia St, Bradley Dr and Abbot Ave, Daly City). The
+// undisclosed Redwood City 94061 house is still in results at
+// $968,950. One sign-in-gated card in Fremont (position 10 of 12) and
+// two in Daly City (positions 4-5 of 5, after a 94-day listing) could
+// not be opened; sort position shows none was listed Dec 31-Jan 1.
+// Other places were refreshed earlier today; days were not advanced a
+// second time. Picks keep at most 5 houses per place by Home score,
+// except Fremont keeps 6 with Canyon Heights on file; San Bruno 0,
+// Daly City 2, Redwood City 4 disclosed plus 1 undisclosed.
 // Prices and availability
 // change; every address links to the live listing so it can be re-checked
 // in one click. Refresh by re-running the same Zillow searches, not from
@@ -1295,13 +1324,10 @@ export const ZILLOW_PICKS = {
     { address: "1549 Arkell Rd", price: 429000, beds: null, baths: null, sqft: null, lot: "8,276 sqft", type: "Land", days: 46, note: "Rare flat lot, newly created parcel.", url: "https://www.zillow.com/homedetails/1549-Arkell-Rd-Walnut-Creek-CA-94598/466142072_zpid/" },
   ],
   "San Bruno": [
-    { address: "133 San Diego Ave", price: 1200000, beds: 3, baths: 2, sqft: 1140, lot: "5,187 sqft lot", type: "House", days: 42, note: "Listed Nov 19. Assigned schools Lomita Park/Taylor/Mills 5/8/10; Millbrae ESD Aug 2026 boundary list assigns San Diego Ave to Lomita Park, resolving a conflicting Belle Air 3/10 source.", schools: { elem: 5, middle: 8, high: 10 }, url: "https://www.zillow.com/homedetails/133-San-Diego-Ave-San-Bruno-CA-94066/15500964_zpid/" },
   ],
   "Daly City": [
     { address: "815 Stoneyford Dr", price: 1095000, beds: 3, baths: 2, sqft: 1650, lot: "6,152 sqft lot", type: "House", days: 78, note: "Listed Oct 15. Assigned schools M.P. Tobias/Franklin/Westmoor 9/4/7 per Zillow Dec 17, fails the school limit.", schools: { elem: 9, middle: 4, high: 7 }, url: "https://www.zillow.com/homedetails/815-Stoneyford-Dr-Daly-City-CA-94015/15465552_zpid/" },
-    { address: "131 Oliver St", price: 1198000, beds: 5, baths: 3, sqft: 1860, lot: "4,582 sqft lot", type: "House", days: 21, note: "Listed Dec 11. Assigned schools George Washington/Pollicita/Jefferson 4/7/5 per Zillow Dec 17, fails the school limit.", schools: { elem: 4, middle: 7, high: 5 }, url: "https://www.zillow.com/homedetails/131-Oliver-St-Daly-City-CA-94014/15463165_zpid/" },
     { address: "454 Oriente St", price: 995000, beds: 2, baths: 1, sqft: 830, lot: "2,500 sqft lot", type: "House", days: 5, note: "Listed Dec 27. Nearby schools Bayshore Elementary (K-8) 6/10 and Jefferson HS 5/10 per Zillow Dec 27; no separate middle school shown, assigned ratings not yet verified; homedetails Dec 29 says school data is not available for this property.", url: "https://www.zillow.com/homedetails/454-Oriente-St-Daly-City-CA-94014/15463813_zpid/" },
-    { address: "1137 Hanover St", price: 1099000, beds: 3, baths: 2, sqft: 1030, lot: "2,500 sqft lot", type: "House", days: 105, note: "Backfilled Dec 27 after Melissa Cir went contingent. Assigned schools George Washington/Pollicita/Jefferson 4/7/5 per Zillow Dec 27, fails the school limit.", schools: { elem: 4, middle: 7, high: 5 }, url: "https://www.zillow.com/homedetails/1137-Hanover-St-Daly-City-CA-94014/15461989_zpid/" },
   ],
   "Milpitas": [
     { address: "1418 Lavender Loop", price: 998000, beds: 3, baths: 3, sqft: 1631, lot: "1,294 sqft lot", type: "Townhouse", days: 58, note: "", url: "https://www.zillow.com/homedetails/1418-Lavender-Loop-Milpitas-CA-95035/300480687_zpid/" },
